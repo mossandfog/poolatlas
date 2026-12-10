@@ -2480,6 +2480,9 @@ const hotelUrls: Record<string, { websiteUrl: string; bookingUrl?: string }> = {
   "The Chancery Rosewood": { websiteUrl: "https://www.rosewoodhotels.com/en/the-chancery-rosewood", bookingUrl: "https://www.rosewoodhotels.com/en/the-chancery-rosewood" },
 }
 
+// Pool ids whose review count and awards have been checked against a source
+const VERIFIED_CLAIMS = new Set<number>([])
+
 // Add kidFriendly, websiteUrl, and slug to pools
 const poolsWithExtras = basePools.map(pool => {
   const urls = hotelUrls[pool.hotel] || {
@@ -2488,6 +2491,11 @@ const poolsWithExtras = basePools.map(pool => {
   }
   return {
     ...pool,
+    // Held back until each one is sourced (Nov 2026): the older entries' review counts and award
+    // claims came without a source. The raw values stay in the data above; restore one at a time
+    // once it is checked, by listing its pool id in VERIFIED_CLAIMS above.
+    reviewCount: VERIFIED_CLAIMS.has(pool.id) ? pool.reviewCount : undefined,
+    awards: VERIFIED_CLAIMS.has(pool.id) ? pool.awards : undefined,
     slug: generateSlug(pool.hotel, pool.id),
     kidFriendly: pool.kidFriendly ?? !pool.features.includes("Adults Only"),
     websiteUrl: pool.websiteUrl || urls.websiteUrl,

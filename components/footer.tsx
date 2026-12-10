@@ -52,7 +52,6 @@ export function Footer() {
               <li><a href="/#rankings" className="hover:text-primary transition-colors py-1 inline-block">The rankings</a></li>
               <li><a href="/#featured" className="hover:text-primary transition-colors py-1 inline-block">Pool of the Month</a></li>
               <li><a href="/explore#destinations" className="hover:text-primary transition-colors py-1 inline-block">By destination</a></li>
-              <li><a href="/explore#awards" className="hover:text-primary transition-colors py-1 inline-block">By award</a></li>
             </ul>
           </div>
 

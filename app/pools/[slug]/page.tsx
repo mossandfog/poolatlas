@@ -10,10 +10,12 @@ import { bestTimeLabel, isInSeason, isClosed, closureFor, reopeningStay, monthNa
 import { pools } from "@/lib/pool-data"
 import { destinations } from "@/lib/destinations"
 import { EditedBy } from "@/components/edited-by"
+import { editorLd } from "@/lib/editor"
 import { getStaysMapSrc, BOOKING_REL } from "@/lib/affiliate"
 import { bookingFor } from "@/lib/booking"
 import { SwimCalendar } from "@/components/swim-calendar"
 import { PoolPass } from "@/components/pool-pass"
+import { snippet } from "@/lib/seo"
 import { poolCoordinates } from "@/lib/pool-coordinates"
 import { StaysMap } from "@/components/stays-map"
 import { GettingThere } from "@/components/getting-there"
@@ -37,17 +39,27 @@ export async function generateStaticParams() {
   return pools.map((pool) => ({ slug: pool.slug }))
 }
 
+// Hotel first, because that is how people search ("Marina Bay Sands pool")
+function poolTitle(pool: { hotel: string; name: string }): string {
+  const base = `${pool.hotel}: ${pool.name}`
+  return base.length <= 50 ? `${base} | Pool Atlas` : base
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const pool = pools.find((p) => p.slug === slug)
   if (!pool) return {}
+  const description = snippet(pool.description)
   return {
-    title: `${pool.name} at ${pool.hotel} | Pool Atlas`,
-    description: pool.description,
+    title: poolTitle(pool),
+    description,
     alternates: { canonical: `/pools/${pool.slug}` },
     openGraph: {
-      title: `${pool.name} at ${pool.hotel}`,
-      description: pool.description,
+      type: "website",
+      url: `/pools/${pool.slug}`,
+      siteName: "Pool Atlas",
+      title: `${pool.hotel}: ${pool.name}, ranked No. ${pool.rank}`,
+      description,
       images: [{ url: pool.image }],
     },
   }
@@ -84,11 +96,16 @@ export default async function PoolPage({ params }: Props) {
       : null
   const coords = poolCoordinates[pool.id]
 
+  const pageUrl = `https://poolatlas.io/pools/${pool.slug}`
+  const imageUrl = `https://poolatlas.io${pool.image}`
+  // The rating is our editors' score, so it is marked up as an editorial review, never as reader reviews
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LodgingBusiness",
+    "@id": `${pageUrl}#hotel`,
     name: pool.hotel,
     description: pool.description,
+    image: imageUrl,
     address: {
       "@type": "PostalAddress",
       addressLocality: pool.location,
@@ -96,7 +113,17 @@ export default async function PoolPage({ params }: Props) {
     },
     // No aggregateRating: our score is an editors' score, not ratings we collected,
     // and Google only allows ratings a site gathers itself.
+    ...(coords ? { geo: { "@type": "GeoCoordinates", latitude: coords.lat, longitude: coords.lng } } : {}),
     url: pool.websiteUrl,
+    review: {
+      "@type": "Review",
+      name: `${pool.name} at ${pool.hotel}`,
+      url: pageUrl,
+      author: editorLd,
+      publisher: { "@type": "Organization", name: "Pool Atlas", url: "https://poolatlas.io" },
+      reviewRating: { "@type": "Rating", ratingValue: pool.rating, bestRating: 10, worstRating: 0 },
+      reviewBody: pool.description,
+    },
   }
   // Home > destination guide (when one covers this pool) or Explore > this pool
   const guide = destinations.find((d) => d.match(pool))

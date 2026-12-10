@@ -12,7 +12,7 @@ import { pools } from "@/lib/pool-data"
 export const metadata: Metadata = {
   title: "Advertise with Pool Atlas | Sponsorships for Hotels and Travel Brands",
   description:
-    "Reach travelers who choose hotels by their pools. Hotel spotlights, partner stories, newsletter sponsorship and destination partnerships on Pool Atlas. Our rankings are never for sale.",
+    "Reach travelers who choose hotels by their pools, with hotel spotlights, partner stories and sponsorships. Our rankings are never for sale.",
   alternates: { canonical: "https://poolatlas.io/advertise" },
   openGraph: {
     title: "Advertise with Pool Atlas",

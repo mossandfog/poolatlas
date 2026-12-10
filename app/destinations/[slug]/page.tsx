@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
+import { snippet } from "@/lib/seo"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowRight } from "lucide-react"
@@ -31,11 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!d) return { title: "Destination not found | Pool Atlas" }
   return {
     title: d.title,
-    description: d.description,
+    description: snippet(d.description),
     alternates: { canonical: `/destinations/${d.slug}` },
     openGraph: {
       title: d.title,
-      description: d.description,
+      description: snippet(d.description),
       images: [{ url: `https://poolatlas.io${coverImage(d)}` }],
     },
   }

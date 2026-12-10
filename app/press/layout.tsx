@@ -1,8 +1,9 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Press | Pool Atlas",
-  description: "Press resources for Pool Atlas, the editors' ranking of the world's best hotel pools: fact sheet, images, ranking method and media contact.",
+  title: "Press Kit | Pool Atlas",
+  description:
+    "News, press releases and media resources from Pool Atlas, the editors' ranking of the world's best hotel pools.",
   alternates: { canonical: "/press" },
 }
 
