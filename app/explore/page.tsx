@@ -7,7 +7,6 @@ import { SeasonalPicks } from "@/components/seasonal-picks"
 import { PoolCategories } from "@/components/pool-categories"
 import { PopularDestinations } from "@/components/popular-destinations"
 import { PoolSuperlatives } from "@/components/pool-superlatives"
-import { AwardsBadges } from "@/components/awards-badges"
 import { ComparePools } from "@/components/compare-pools"
 import { PoolHistory } from "@/components/pool-history"
 import { CookieConsent } from "@/components/cookie-consent"
@@ -28,7 +27,6 @@ const sections = [
   { id: "categories", label: "By style" },
   { id: "destinations", label: "By destination" },
   { id: "superlatives", label: "Record holders" },
-  { id: "awards", label: "Awards" },
   { id: "compare", label: "Compare two pools" },
   { id: "history", label: "History" },
 ]
@@ -69,7 +67,6 @@ export default function ExplorePage() {
         <PoolCategories />
         <PopularDestinations />
         <PoolSuperlatives />
-        <AwardsBadges />
         <ComparePools />
         <PoolHistory />
       </div>

@@ -23,12 +23,13 @@ const schibsted = Schibsted_Grotesk({
 
 export const metadata: Metadata = {
   title: 'Pool Atlas | Best Hotel Swimming Pools Worldwide',
-  description: 'The world\'s best hotel swimming pools, ranked by our editors and checked against the travel press. Infinity edges, rooftops, desert pools and tropical retreats in nearly 50 countries.',
+  description: 'The world\'s best hotel swimming pools, ranked by our editors: infinity edges, rooftops, desert pools and tropical retreats in nearly 50 countries.',
   other: {
     'websitelaunches-verification': 'd88d50454f7b69ceb9a4a741c6c2f1ef',
   },
   metadataBase: new URL('https://poolatlas.io'),
-  alternates: { types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'The Deep End by Pool Atlas' }] } },
+  // Every page names itself as the preferred address; pages with their own canonical override this
+  alternates: { canonical: './', types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'The Deep End by Pool Atlas' }] } },
   keywords: ['hotel pools', 'luxury pools', 'infinity pools', 'best hotel swimming pools', 'travel', 'resorts'],
   authors: [{ name: 'Pool Atlas' }],
   creator: 'Pool Atlas',
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://poolatlas.io',
+    url: './',
     siteName: 'Pool Atlas',
     title: 'Pool Atlas | Best Hotel Swimming Pools Worldwide',
     description: 'The world\'s best hotel pools, ranked by our editors and checked against the travel press. Infinity edges, rooftops, desert pools and lagoons in nearly 50 countries.',

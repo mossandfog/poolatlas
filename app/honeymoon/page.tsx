@@ -16,7 +16,7 @@ import { RANKINGS_REVIEWED } from "@/lib/editorial-calendar"
 const COVER = "/images/pools/pool-huvafen-fushi-salt-pool.jpg"
 const TITLE = "Honeymoon Pools: Hotel Pools Made for Two | Pool Atlas"
 const DESCRIPTION =
-  "The hotel pools we would book for a honeymoon, from the Santorini caldera and the Amalfi Coast to private plunge pools and a Serengeti waterhole, with the best months for each."
+  "The hotel pools we would book for a honeymoon, from the Santorini caldera to private plunge pools and a Serengeti waterhole, with the best months for each."
 
 export const metadata: Metadata = {
   title: TITLE,

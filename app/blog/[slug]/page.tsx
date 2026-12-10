@@ -2,6 +2,7 @@ import { EditedBy } from "@/components/edited-by"
 import { editorLd } from "@/lib/editor"
 import Image from "next/image"
 import Link from "next/link"
+import { snippet } from "@/lib/seo"
 import { notFound } from "next/navigation"
 import { Clock, ArrowLeft, ArrowRight, User, Share2, Twitter, Linkedin, Link2 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
@@ -155,14 +156,14 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
 
   return {
     title: post.seoTitle ?? `${post.title} | The Deep End`,
-    description: post.seoDescription ?? post.excerpt,
+    description: post.seoDescription ?? snippet(post.excerpt),
     keywords: post.keywords,
     alternates: { canonical: `https://poolatlas.io/blog/${post.slug}`, types: { "application/rss+xml": [{ url: "/feed.xml", title: "The Deep End by Pool Atlas" }] } },
     openGraph: {
       type: "article",
       url: `https://poolatlas.io/blog/${post.slug}`,
       title: post.title,
-      description: post.excerpt,
+      description: snippet(post.excerpt),
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt ?? post.publishedAt,
       images: [{ url: imageUrl, width: 1200, height: 630, alt: post.title }],
@@ -171,7 +172,7 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
     twitter: {
       card: "summary_large_image",
       title: post.title,
-      description: post.excerpt,
+      description: snippet(post.excerpt),
       images: [imageUrl],
     },
   }
