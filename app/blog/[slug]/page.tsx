@@ -14,6 +14,7 @@ import { AdBanner } from "@/components/ad-unit"
 import { NewsletterInline } from "@/components/newsletter-inline"
 import { BookPoolsBox } from "@/components/book-pools-box"
 import { DealCard } from "@/components/deal-card"
+import { NewPoolCard } from "@/components/new-pool-card"
 import { BOOKING_REL } from "@/lib/affiliate"
 import { pools as allPools } from "@/lib/pool-data"
 import { swimmableNow } from "@/lib/seasons"
@@ -313,6 +314,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 const dealMatch = trimmed.match(/^\{\{deal:([a-z0-9-]+)\}\}$/)
                 if (dealMatch) {
                   return <DealCard key={index} id={dealMatch[1]} tag={post.slug} />
+                }
+                // New-pool card: {{newpool:id}}
+                const newPoolMatch = trimmed.match(/^\{\{newpool:([a-z0-9-]+)\}\}$/)
+                if (newPoolMatch) {
+                  return <NewPoolCard key={index} id={newPoolMatch[1]} tag={post.slug} />
                 }
                 if (trimmed.startsWith('## ')) {
                   const text = trimmed.slice(3)

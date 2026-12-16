@@ -22,6 +22,8 @@ export type Placement =
   | "pool_mobile_bar"
   | "pool_nearby_map"
   | "blog_box"
+  /** New-pool cards in the best new hotel pools post */
+  | "blog_newpool"
   | "dest_chapter"
   | "dest_map"
   | "dream_list"

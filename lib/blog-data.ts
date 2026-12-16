@@ -29,6 +29,11 @@ export interface BlogPost {
   timelyUntil?: string
   /** Shown on the post once `timelyUntil` has passed */
   timelyNote?: string
+  /**
+   * Not on the live site yet: hidden from poolatlas.io (lists, sitemap, feed and its own page)
+   * but shown on Vercel preview builds, so a post can be reviewed before it's ready.
+   */
+  draft?: boolean
   author: {
     name: string
     role: string
@@ -46,7 +51,126 @@ export const categories = [
   "Pool Care"
 ] as const
 
-export const blogPosts: BlogPost[] = [
+const allBlogPosts: BlogPost[] = [
+  {
+    slug: "best-new-hotel-pools-2026",
+    // Held back from the live site until the featured photo is in place (see `draft`)
+    draft: true,
+    title: "The Best New Hotel Pools of 2026",
+    seoTitle: "The Best New Hotel Pools of 2026: 10 Openings Worth the Trip",
+    seoDescription: "The ten best new hotel pools of 2026, from a floating pool on Lake Como to a cliff-edge sky pool in the Alps and private pools at every casita in Baja.",
+    keywords: [
+      "best new hotel pools 2026",
+      "new hotels 2026",
+      "best new hotels 2026",
+      "new hotel openings 2026",
+      "Lake Como EDITION pool",
+      "Amanvari",
+      "Four Seasons Mykonos",
+      "Airelles Venice pool",
+      "hotels with infinity pools",
+    ],
+    excerpt: "A floating pool on Lake Como, a sky pool that hangs over an Alpine valley, a private pool at every casita in Baja. These are the ten new hotel pools from 2026 we'd plan a trip around.",
+    category: "Guide",
+    readTime: "6 min read",
+    image: "/images/blog/new-pools-2026/featured.jpg",
+    publishedAt: "2026-12-16",
+    featured: false,
+    hideBookingBox: true,
+    faq: [
+      {
+        q: "What is the best new hotel pool of 2026?",
+        a: "Our pick is the floating pool at The Lake Como EDITION, which sits on the lake itself. It closes for winter and reopens in March 2027.",
+      },
+      {
+        q: "Which of these new hotel pools are open in winter?",
+        a: "Amanvari in Baja, The Pinnacle Kigali, Six Senses London and the indoor pool at Airelles Palladio Venice are all good winter swims. The Greek hotels and Lake Como run on a summer season.",
+      },
+      {
+        q: "Are any of these new pools adults only?",
+        a: "The new Sky Spa pool at Hotel Lürzerhof in Austria is for adults only.",
+      },
+    ],
+    author: {
+      name: "Pool Atlas Editorial",
+      role: "Pool Atlas",
+    },
+    content: `
+# The Best New Hotel Pools of 2026
+
+Every year a handful of new hotels open with a pool good enough to plan a whole trip around. 2026 was a strong year for it. We went through the year's openings and kept the ten we'd book first.
+
+A few were a surprise to us. A pool that floats on a lake. A sky pool hanging off the side of a hotel in the Austrian Alps. A nine-room hotel in Kigali with a pool that looks across the whole city. Here they are, in the order we'd go.
+
+## 1. The Lake Como EDITION
+
+Lake Como has no shortage of beautiful hotels, but none of them put the pool right on the water like this. The EDITION's pool floats on the lake itself, so you swim with the mountains on every side and the ferries passing by. It's the one we keep coming back to!
+
+{{newpool:lake-como-edition}}
+
+## 2. Amanvari
+
+Aman's new hotel sits on Baja's quiet East Cape, far from the Cabo crowds. There's a main pool, an infinity pool looking out over the Sea of Cortez, and a heated private pool at each of the 18 casitas. It's also one of the few new pools on this list that's at its best right now, in winter.
+
+{{newpool:amanvari}}
+
+## 3. Hotel Lürzerhof
+
+The Lürzerhof isn't new, but its Sky Spa pool is. The heated 20 m infinity pool juts out from the building over the valley, and swimming out to the edge on a winter day is the kind of thing you remember for a long time. The Sky Spa is adults only.
+
+{{newpool:lurzerhof-sky-spa}}
+
+## 4. The Pinnacle Kigali
+
+A hilltop hotel with only nine rooms and a saltwater infinity pool that looks across Rwanda's capital. It made several of the year's best-new-hotel lists, and the pool is a big part of why. Kigali works as the start or end of a gorilla trip.
+
+{{newpool:pinnacle-kigali}}
+
+## 5. Eréma
+
+Milos is the quieter Cycladic island, and Eréma fits it. There's an infinity pool by the bar facing the sea, and every one of the 41 suites has a private pool of its own.
+
+{{newpool:erema-milos}}
+
+## 6. Four Seasons Mykonos
+
+Four Seasons finally reached Mykonos this summer, on Kalo Livadi beach on the island's quieter south coast. Two infinity pools step down toward the sea.
+
+{{newpool:four-seasons-mykonos}}
+
+## 7. Airelles Palladio Venice
+
+A garden pool is almost unheard of in Venice, which is what makes this one special. The hotel on Giudecca has a heated 25 m pool outdoors and a second pool indoors, so it works in any season.
+
+{{newpool:airelles-palladio}}
+
+## 8. Fouquet's Mykonos
+
+The Paris brasserie name now has a hotel on Mykonos, above Paraga Beach. Along with the infinity pools there's an indoor pool carved into the rock, which feels like swimming in a cave.
+
+{{newpool:fouquets-mykonos}}
+
+## 9. Six Senses London
+
+London finally has a hotel pool worth the trip. The spa at the new Six Senses in the old Whiteley department store has a 20 m magnesium pool, and it's open every day of the year.
+
+{{newpool:six-senses-london}}
+
+## 10. Conrad Athens The Ilisian
+
+Athens hotels tend to save the pool for the roof. The Ilisian's pool, called The Oasis, is set in a garden instead, which makes it a calm place to cool off after a hot day of ruins.
+
+{{newpool:conrad-athens}}
+
+## Book ahead for summer
+
+Half of this list runs on a summer season, and the best rooms at a hotel everyone has just read about go early. If one of the Greek or Italian pools is the one for you, now is the time to look at June and September, when the water is warm and the islands are calmer.
+
+---
+
+*Want the pools that have already earned their place? See the full rankings on the [Pool Atlas homepage](/#rankings).*
+    `
+  },
   {
     slug: "black-friday-hotel-deals-2026",
     timelyUntil: "2026-12-08",
@@ -3074,6 +3198,11 @@ Every booking link below is set for two travelers, so the prices you see are the
     `
   }
 ]
+
+/** Drafts show everywhere except the production site */
+const showDrafts = process.env.VERCEL_ENV !== "production"
+
+export const blogPosts: BlogPost[] = showDrafts ? allBlogPosts : allBlogPosts.filter((post) => !post.draft)
 
 export function getBlogPost(slug: string): BlogPost | undefined {
   return blogPosts.find(post => post.slug === slug)
