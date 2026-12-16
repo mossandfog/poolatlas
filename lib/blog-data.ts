@@ -22,6 +22,13 @@ export interface BlogPost {
   faq?: { q: string; a: string }[]
   /** Skip the automatic "Stay at the pools in this story" box (posts whose deal cards already book each hotel) */
   hideBookingBox?: boolean
+  /**
+   * For posts tied to a date (a sale, an event, a holiday). After this day (Pacific, inclusive)
+   * the post stops leading the homepage and The Deep End, and shows `timelyNote` under its byline.
+   */
+  timelyUntil?: string
+  /** Shown on the post once `timelyUntil` has passed */
+  timelyNote?: string
   author: {
     name: string
     role: string
@@ -42,6 +49,8 @@ export const categories = [
 export const blogPosts: BlogPost[] = [
   {
     slug: "black-friday-hotel-deals-2026",
+    timelyUntil: "2026-12-08",
+    timelyNote: "Most of these Black Friday sales have ended, and each card says which. The pools haven't gone anywhere: every hotel below still links to current rates.",
     title: "Black Friday Hotel Deals 2026: The Best Sales at Resorts With Amazing Pools",
     seoTitle: "Black Friday Hotel Deals 2026: Best Resort Sales With Amazing Pools",
     seoDescription: "The best Black Friday and Cyber Monday 2026 hotel deals at resorts with great pools, from One&Only Palmilla to Grand Wailea. Every sale checked and dated.",
@@ -167,6 +176,8 @@ We'll keep this page updated through Travel Tuesday as sales open and close. For
   },
   {
     slug: "art-basel-miami-beach-2026-hotel-pools",
+    timelyUntil: "2026-12-06",
+    timelyNote: "Art Basel Miami Beach 2026 has closed. These pools are just as good for the rest of Miami's swimming season, which runs through April.",
     title: "Art Basel Miami Beach 2026: Where to Swim Between the Booths",
     excerpt: "Art Basel Miami Beach runs December 4 to 6, 2026. After a day on the convention center carpet, these are the three hotel pools we would book that week, all a short walk or ride from the fair.",
     category: "City",
@@ -2755,6 +2766,8 @@ If you want one great pool and a city around it, go to Halekulani. If you want w
   },
   {
     slug: "thanksgiving-pool-trips-2026",
+    timelyUntil: "2026-11-29",
+    timelyNote: "Thanksgiving 2026 has passed. All three escapes work just as well for a long winter weekend.",
     title: "A Thanksgiving Pool Trip: Three Warm Escapes You Can Still Book",
     excerpt: "Thanksgiving falls on November 26 this year. If you'd rather spend the long weekend in warm water than in a traffic jam, here are three short-haul pool trips that still work, and how to time the flights.",
     category: "Guide",
@@ -2831,6 +2844,8 @@ More places to swim this winter: our guides to [Hawaii](/destinations/hawaii), [
   },
   {
     slug: "christmas-new-years-at-the-pool",
+    timelyUntil: "2027-01-02",
+    timelyNote: "The 2026 holidays are over. Keep this one for next year: the earlier you book these two weeks, the better the room.",
     title: "Christmas and New Year's at the Pool: How to Book the Hardest Two Weeks of the Year",
     excerpt: "The stretch from Christmas to New Year's is the most requested fortnight at almost every great resort. Here's how to get in: minimum stays, gala dinners, the split-stay trick, and where to go for summer in December.",
     category: "Guide",
@@ -2901,6 +2916,8 @@ More places to swim this winter: our guides to [Hawaii](/destinations/hawaii), [
   },
   {
     slug: "winter-break-family-pools",
+    timelyUntil: "2027-01-04",
+    timelyNote: "Winter break 2026 is over. Spring break books up next, and most of these pools work for it too.",
     title: "Winter Break Pools Your Kids Will Never Want to Leave",
     excerpt: "Eagle rays in a lava-rock aquarium, a 2,000-foot water canyon, a pool the size of seven Olympic pools. Five family pools worth the flight over the school holidays.",
     category: "Family",
@@ -3060,6 +3077,27 @@ Every booking link below is set for two travelers, so the prices you see are the
 
 export function getBlogPost(slug: string): BlogPost | undefined {
   return blogPosts.find(post => post.slug === slug)
+}
+
+/** Today's date in Pacific time, as YYYY-MM-DD */
+export function pacificToday(date: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(date)
+}
+
+/** True once a dated post's moment has passed */
+export function isPastTimely(post: BlogPost, today: string = pacificToday()): boolean {
+  return Boolean(post.timelyUntil && today > post.timelyUntil)
+}
+
+/**
+ * Posts in the order readers should meet them: newest first, but a post whose sale, event or
+ * holiday has passed drops behind the current ones, so a finished Black Friday post never leads.
+ */
+export function postsForReaders(today: string = pacificToday()): BlogPost[] {
+  const byDate = [...blogPosts].sort(
+    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+  )
+  return [...byDate.filter((p) => !isPastTimely(p, today)), ...byDate.filter((p) => isPastTimely(p, today))]
 }
 
 export function getFeaturedPost(): BlogPost | undefined {

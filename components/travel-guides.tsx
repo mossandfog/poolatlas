@@ -1,15 +1,13 @@
 import Image from "next/image"
 import Link from "next/link"
-import { blogPosts } from "@/lib/blog-data"
+import { postsForReaders } from "@/lib/blog-data"
 
 const fmt = (iso: string) =>
   new Date(iso).toLocaleDateString("en-US", { timeZone: "UTC", month: "long", day: "numeric", year: "numeric" })
 
 export function TravelGuides() {
-  // Newest post leads; the next three follow, so the homepage always shows fresh writing
-  const newest = [...blogPosts].sort(
-    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-  )
+  // Newest current post leads; the next three follow. Posts whose sale or event has passed drop back.
+  const newest = postsForReaders()
   const lead = newest[0]
   const rest = newest.slice(1, 4)
 
