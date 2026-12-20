@@ -54,8 +54,6 @@ export const categories = [
 const allBlogPosts: BlogPost[] = [
   {
     slug: "best-new-hotel-pools-2026",
-    // Held back from the live site until Ben switches it on (see `draft`)
-    draft: true,
     title: "The Best New Hotel Pools of 2026",
     seoTitle: "The Best New Hotel Pools of 2026: 10 Openings Worth the Trip",
     seoDescription: "The ten best new hotel pools of 2026, from a floating pool on Lake Como to a cliff-edge sky pool in the Alps and private pools at every casita in Baja.",
@@ -74,7 +72,7 @@ const allBlogPosts: BlogPost[] = [
     category: "Guide",
     readTime: "6 min read",
     image: "/images/pools/pool-lake-como-edition.jpg",
-    publishedAt: "2026-12-16",
+    publishedAt: "2026-12-20",
     featured: false,
     hideBookingBox: true,
     faq: [
