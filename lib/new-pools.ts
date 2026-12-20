@@ -41,7 +41,7 @@ export const newPools: Record<string, NewPool> = {
       "A main pool and an infinity pool facing the Sea of Cortez",
       "A heated private pool at every one of its 18 casitas",
     ],
-    hotel: { name: "Amanvari", address: "East Cape, Baja California Sur, Mexico", lat: 23.62, lng: -109.68 },
+    hotel: { name: "Amanvari", address: "Costa Palmas, East Cape, Baja California Sur, Mexico", lat: 23.58, lng: -109.58 },
     image: "/images/pools/pool-amanvari.jpg",
     imageCredit: "Aman",
   },
