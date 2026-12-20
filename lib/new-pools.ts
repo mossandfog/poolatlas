@@ -1,7 +1,7 @@
 // The new hotel pools in "The Best New Hotel Pools of 2026", one card each.
 // Hotels here aren't in the rankings yet, so each card books through getHotelBookingUrl.
-// `image` stays empty until we have a real photo from the hotel or a reputable outlet:
-// the card simply shows no photo, never a stand-in.
+// Each `image` is a real photo from the hotel's own site or press room (Dec 2026).
+// A card without one shows no photo, never a stand-in.
 
 export interface NewPool {
   name: string
@@ -12,7 +12,7 @@ export interface NewPool {
   facts: string[]
   /** For the booking search */
   hotel: { name: string; address: string; lat: number; lng: number }
-  /** Real photo under /public/images/blog/new-pools-2026/, when we have one */
+  /** Real photo under /public/images/pools/, when we have one */
   image?: string
   imageCredit?: string
   /** The hotel's own page, only when checked */
@@ -29,6 +29,8 @@ export const newPools: Record<string, NewPool> = {
       "Seasonal: closed for winter, back in March 2027",
     ],
     hotel: { name: "The Lake Como EDITION", address: "Via Regina 41, 22011 Griante CO, Italy", lat: 45.996, lng: 9.236 },
+    image: "/images/pools/pool-lake-como-edition.jpg",
+    imageCredit: "The Lake Como EDITION",
     officialUrl: "https://www.marriott.com/en-us/hotels/mille/overview/",
   },
   amanvari: {
@@ -40,6 +42,8 @@ export const newPools: Record<string, NewPool> = {
       "A heated private pool at every one of its 18 casitas",
     ],
     hotel: { name: "Amanvari", address: "East Cape, Baja California Sur, Mexico", lat: 23.62, lng: -109.68 },
+    image: "/images/pools/pool-amanvari.jpg",
+    imageCredit: "Aman",
   },
   "lurzerhof-sky-spa": {
     name: "Hotel Lürzerhof",
@@ -50,6 +54,8 @@ export const newPools: Record<string, NewPool> = {
       "The Sky Spa is for adults only",
     ],
     hotel: { name: "Hotel Lürzerhof", address: "Dorfstraße 23, 5561 Untertauern, Austria", lat: 47.3, lng: 13.5 },
+    image: "/images/pools/pool-lurzerhof.jpg",
+    imageCredit: "Hotel Lürzerhof",
   },
   "pinnacle-kigali": {
     name: "The Pinnacle Kigali",
@@ -60,6 +66,8 @@ export const newPools: Record<string, NewPool> = {
       "Just nine rooms at the hotel",
     ],
     hotel: { name: "The Pinnacle Kigali", address: "Kigali, Rwanda", lat: -1.99, lng: 30.07 },
+    image: "/images/pools/pool-pinnacle-kigali.jpg",
+    imageCredit: "The Pinnacle Kigali",
   },
   "erema-milos": {
     name: "Eréma",
@@ -71,6 +79,8 @@ export const newPools: Record<string, NewPool> = {
       "Summer season only, like most of the Cyclades",
     ],
     hotel: { name: "Eréma Milos", address: "Milos, Greece", lat: 36.67, lng: 24.49 },
+    image: "/images/pools/pool-erema-milos.jpg",
+    imageCredit: "Eréma",
   },
   "four-seasons-mykonos": {
     name: "Four Seasons Mykonos",
@@ -81,6 +91,8 @@ export const newPools: Record<string, NewPool> = {
       "Summer season only, like most of the Cyclades",
     ],
     hotel: { name: "Four Seasons Mykonos", address: "Kalo Livadi, Mykonos, Greece", lat: 37.425, lng: 25.405 },
+    image: "/images/pools/pool-four-seasons-mykonos.jpg",
+    imageCredit: "Four Seasons",
   },
   "airelles-palladio": {
     name: "Airelles Palladio Venice",
@@ -91,6 +103,8 @@ export const newPools: Record<string, NewPool> = {
       "A second pool indoors, for the cold months",
     ],
     hotel: { name: "Airelles Venice Palladio", address: "Giudecca, Venice, Italy", lat: 45.426, lng: 12.333 },
+    image: "/images/pools/pool-airelles-palladio.jpg",
+    imageCredit: "Airelles",
   },
   "fouquets-mykonos": {
     name: "Fouquet's Mykonos",
@@ -102,6 +116,8 @@ export const newPools: Record<string, NewPool> = {
       "Summer season only, like most of the Cyclades",
     ],
     hotel: { name: "Fouquet's Mykonos", address: "Paraga, Mykonos, Greece", lat: 37.416, lng: 25.343 },
+    image: "/images/pools/pool-fouquets-mykonos.jpg",
+    imageCredit: "Fouquet's Mykonos",
   },
   "six-senses-london": {
     name: "Six Senses London",
@@ -112,6 +128,8 @@ export const newPools: Record<string, NewPool> = {
       "Open all year, whatever London's weather does",
     ],
     hotel: { name: "Six Senses London", address: "The Whiteley, Queensway, London, United Kingdom", lat: 51.513, lng: -0.188 },
+    image: "/images/pools/pool-six-senses-london.jpg",
+    imageCredit: "Six Senses",
   },
   "conrad-athens": {
     name: "Conrad Athens The Ilisian",
@@ -122,5 +140,7 @@ export const newPools: Record<string, NewPool> = {
       "On Vasilissis Sofias, in the middle of the city",
     ],
     hotel: { name: "Conrad Athens The Ilisian", address: "Vasilissis Sofias 46, Athens 115 28, Greece", lat: 37.976, lng: 23.746 },
+    image: "/images/pools/pool-conrad-athens.jpg",
+    imageCredit: "Conrad Athens",
   },
 }

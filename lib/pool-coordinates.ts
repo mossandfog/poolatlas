@@ -141,6 +141,8 @@ export const poolCoordinates: Record<number, { lat: number; lng: number }> = {
   138: { lat: 25.8748, lng: -80.1215 }, // Four Seasons Hotel at The Surf Club
   139: { lat: 25.8186, lng: -80.1222 }, // Fontainebleau Miami Beach
   140: { lat: 22.9832, lng: -109.7826 }, // Las Ventanas al Paraiso
+  141: { lat: 45.996, lng: 9.236 }, // The Lake Como EDITION
+  142: { lat: 23.62, lng: -109.68 }, // Amanvari, East Cape
 }
 
 // Calculate distance between two points using Haversine formula

@@ -54,7 +54,7 @@ export const categories = [
 const allBlogPosts: BlogPost[] = [
   {
     slug: "best-new-hotel-pools-2026",
-    // Held back from the live site until the featured photo is in place (see `draft`)
+    // Held back from the live site until Ben switches it on (see `draft`)
     draft: true,
     title: "The Best New Hotel Pools of 2026",
     seoTitle: "The Best New Hotel Pools of 2026: 10 Openings Worth the Trip",
@@ -73,7 +73,7 @@ const allBlogPosts: BlogPost[] = [
     excerpt: "A floating pool on Lake Como, a sky pool that hangs over an Alpine valley, a private pool at every casita in Baja. These are the ten new hotel pools from 2026 we'd plan a trip around.",
     category: "Guide",
     readTime: "6 min read",
-    image: "/images/blog/new-pools-2026/featured.jpg",
+    image: "/images/pools/pool-lake-como-edition.jpg",
     publishedAt: "2026-12-16",
     featured: false,
     hideBookingBox: true,
@@ -104,13 +104,13 @@ A few were a surprise to us. A pool that floats on a lake. A sky pool hanging of
 
 ## 1. The Lake Como EDITION
 
-Lake Como has no shortage of beautiful hotels, but none of them put the pool right on the water like this. The EDITION's pool floats on the lake itself, so you swim with the mountains on every side and the ferries passing by. It's the one we keep coming back to!
+Villa d'Este made Lake Como famous for swimming on the lake, and now it has company. The EDITION's pool floats on the water at Cadenabbia, so you swim with the mountains on every side, Bellagio across the lake and the ferries passing by. It's the one we keep coming back to! [Ranked #43 on Pool Atlas](/pools/the-lake-como-edition-141).
 
 {{newpool:lake-como-edition}}
 
 ## 2. Amanvari
 
-Aman's new hotel sits on Baja's quiet East Cape, far from the Cabo crowds. There's a main pool, an infinity pool looking out over the Sea of Cortez, and a heated private pool at each of the 18 casitas. It's also one of the few new pools on this list that's at its best right now, in winter.
+Aman's new hotel sits on Baja's quiet East Cape, far from the Cabo crowds. There's a main pool, an infinity pool looking out over the Sea of Cortez, and a heated private pool at each of the 18 casitas. It's also one of the few new pools on this list that's at its best right now, in winter. [Ranked #47 on Pool Atlas](/pools/amanvari-142).
 
 {{newpool:amanvari}}
 

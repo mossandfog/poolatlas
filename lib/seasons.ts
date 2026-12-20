@@ -202,6 +202,8 @@ const seasons: Record<number, PoolSeason> = {
   138: { best: MIAMI },
   139: { best: MIAMI },
   140: { best: r(11, 5) }, // Cabo, whale season
+  141: { best: MED_SUMMER }, // Lake Como
+  142: { best: r(11, 5) }, // Baja East Cape
 }
 
 // Closures, only from the hotel's own site or a reputable outlet.
@@ -232,6 +234,8 @@ const closures: Record<number, Closure> = {
   11: { months: [11, 12, 1, 2, 3], label: W, reopens: "2027-04", opensDay: 22, checked: CHECKED,
     source: "https://www.airelles.com/en/destination/gordes" }, // "Reopening on April 22, 2027"
   // Italy
+  141: { months: [11, 12, 1, 2], label: W, reopens: "2027-03", opensDay: 19, checked: "2026-12-20",
+    source: "https://www.marriott.com/en-us/hotels/mille/overview/" }, // "welcoming you back as from March 19th, 2027"
   7: { months: [11, 12, 1, 2, 3], label: W, reopens: "2027-04", opensDay: 13, checked: CHECKED,
     source: "https://www.belmond.com/hotels/europe/italy/amalfi-coast/belmond-hotel-caruso/" }, // "will reopen on 13 April 2027"
   6: { months: [11, 12, 1, 2, 3], label: W, opensDay: 16, checked: CHECKED,
