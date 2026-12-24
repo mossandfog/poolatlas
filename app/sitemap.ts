@@ -6,7 +6,7 @@ import { MetadataRoute } from "next"
 // Real change dates only. Google learns to ignore lastmod when every page says "today",
 // so pages get the date their content last changed, and pages with no date leave it out.
 // Bump these when you change pool listings or destination guides.
-const POOLS_UPDATED = "2026-12-22"
+const POOLS_UPDATED = "2026-12-24"
 const DESTINATIONS_UPDATED = "2026-11-22"
 
 export default function sitemap(): MetadataRoute.Sitemap {

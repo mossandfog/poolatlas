@@ -183,10 +183,9 @@ export default async function PoolPage({ params }: Props) {
 
               {/* Location + quick stats */}
               <div className="flex flex-wrap items-center gap-4 pb-6 border-b border-border">
-                <div className="flex items-center gap-1.5 text-muted-foreground">
-                  <MapPin className="w-4 h-4 text-primary" />
-                  <span>{pool.location}, {pool.country}</span>
-                  <Link href={`/explore?pool=${pool.id}#map`} className="ml-1 text-sm font-medium text-primary underline-offset-4 hover:underline">On the map</Link>
+                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-muted-foreground">
+                  <span className="flex min-w-0 items-start gap-1.5"><MapPin className="mt-1 w-4 h-4 shrink-0 text-primary" />{pool.location}, {pool.country}</span>
+                  <Link href={`/explore?pool=${pool.id}#map`} className="ml-1 whitespace-nowrap text-sm font-medium text-primary underline-offset-4 hover:underline">On the map</Link>
                   <span className="mx-1 text-border">·</span>
                   <span className="px-2 py-0.5 bg-secondary rounded-full text-xs font-medium">{pool.region}</span>
                 </div>
