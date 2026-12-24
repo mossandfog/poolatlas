@@ -52,7 +52,7 @@ export function Footer() {
               <li><a href="/#rankings" className="hover:text-primary transition-colors py-1 inline-block">The rankings</a></li>
               <li><a href="/#featured" className="hover:text-primary transition-colors py-1 inline-block">Pool of the Month</a></li>
               <li><a href="/explore#destinations" className="hover:text-primary transition-colors py-1 inline-block">By destination</a></li>
-              <li><a href="/explore#awards" className="hover:text-primary transition-colors py-1 inline-block">By award</a></li>
+              <li><a href="/explore#categories" className="hover:text-primary transition-colors py-1 inline-block">By style</a></li>
             </ul>
           </div>
 
@@ -62,7 +62,8 @@ export function Footer() {
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li><a href="/blog" className="hover:text-primary transition-colors py-1 inline-block">The Deep End</a></li>
               <li><a href="/explore#map" className="hover:text-primary transition-colors py-1 inline-block">World map</a></li>
-              <li><a href="/explore#seasonal" className="hover:text-primary transition-colors py-1 inline-block">By season</a></li>
+              <li><a href="/find" className="hover:text-primary transition-colors py-1 inline-block">Find your pool</a></li>
+              <li><a href="/play" className="hover:text-primary transition-colors py-1 inline-block">Where&apos;s this pool?</a></li>
               <li><a href="/honeymoon" className="hover:text-primary transition-colors py-1 inline-block">Honeymoon pools</a></li>
               <li><a href="/explore#compare" className="hover:text-primary transition-colors py-1 inline-block">Compare pools</a></li>
             </ul>

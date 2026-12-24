@@ -16,7 +16,12 @@ export interface Pool {
   awards?: string[]
   /** Free-text notes some filters search through */
   highlights?: string
+  /** True only when we've checked the pool welcomes kids. See `kids` for the full answer. */
   kidFriendly: boolean
+  /** "yes" welcomes kids, "adults" is adults only or adult-leaning, "ask" means we haven't confirmed either way */
+  kids: "yes" | "adults" | "ask"
+  /** We don't have a real photo of this pool yet, so it shows a drawn placeholder */
+  photoPending?: boolean
   websiteUrl: string
   bookingUrl?: string
   slug: string
@@ -298,7 +303,7 @@ const _poolsData = [
   {
     id: 15,
     rank: 15,
-    name: "World's Highest Pool",
+    name: "The 77th Floor Pool",
     hotel: "Address Beach Resort",
     location: "JBR, Dubai",
     country: "UAE",
@@ -306,10 +311,10 @@ const _poolsData = [
     image: "/images/pools/pool-address-beach-resort-77th-floor.jpg",
     rating: 9.2,
     reviewCount: 4123,
-    features: ["Guinness World Record", "77th Floor", "Infinity Edge", "Arabian Gulf View"],
-    description: "The world's highest infinity pool at 293.906 meters above ground, 95 meters long, offering panoramic views of the iconic Ain Dubai and Arabian Gulf.",
+    features: ["Infinity Edge", "Rooftop", "77th Floor", "Ocean View", "City Skyline"],
+    description: "A 94-meter infinity pool on the 77th floor, almost 294 meters up, with Ain Dubai turning below on one side and the open Arabian Gulf on the other. It took the Guinness World Record for the highest outdoor infinity pool in a building in 2021, and held the height crown until Tattu Sky Pool opened across the marina in late 2025.",
     sources: ["The Rooftop Guide", "Guinness World Records"],
-    awards: ["Guinness World Record - Highest Pool"]
+    awards: ["Guinness World Record, 2021"]
   },
   {
     id: 16,
@@ -323,7 +328,7 @@ const _poolsData = [
     rating: 9.2,
     reviewCount: 5678,
     features: ["Art Deco", "Beach Adjacent", "Historic", "Bossa Nova Atmosphere"],
-    description: "The pool scene at this South American Grande Dame channels Rio itself - bossa nova beats, happy Cariocas, and a perfect reflection of Copacabana Beach across the street.",
+    description: "Rio's most famous pool has just had its biggest change in decades. The Pool Wing beside it reopened in late 2026 after 19 months of work, now all suites with balconies, and architect Ivan Rezende redrew the pool area along with it, adding a new Copa Bar at the water's edge. The rest is as it ever was: a 1923 palace, Copacabana Beach across the street, and a deck where the whole city seems to drift through. Our photo shows the pool before the redesign.",
     sources: ["Condé Nast Traveler"],
     awards: ["CNT Gold List 2024", "CNT Readers' Choice 2018-2024"]
   },
@@ -339,7 +344,7 @@ const _poolsData = [
     rating: 9.1,
     reviewCount: 2345,
     features: ["Gigantic Pool", "Private Villas", "Decorative Ponds", "Garden Setting"],
-    description: "A true oasis 10 minutes from the medina, featuring a gigantic pool flanked by ponds that make it look even more impressive - the jewel of this vast property.",
+    description: "A true oasis 10 minutes from the medina, featuring a gigantic pool flanked by ponds that make it look even more impressive, the jewel of this vast property.",
     sources: ["Condé Nast Traveler"],
     awards: ["CNT Readers' Choice 2017-2025"]
   },
@@ -371,7 +376,7 @@ const _poolsData = [
     rating: 9.1,
     reviewCount: 1234,
     features: ["Infinity Edge", "Rice Paddy Setting", "Near UNESCO Site", "Sunset Views"],
-    description: "Just a stone's throw from UNESCO World Heritage Site Angkor Wat, surrounded by rice paddy fields and glorious gardens - perfect for catching the sunset.",
+    description: "Just a stone's throw from UNESCO World Heritage Site Angkor Wat, surrounded by rice paddy fields and glorious gardens, perfect for catching the sunset.",
     sources: ["Condé Nast Traveler"],
     awards: ["CNT Gold List 2021", "CNT Readers' Choice 2017-2020"]
   },
@@ -533,7 +538,7 @@ const _poolsData = [
     rating: 8.9,
     reviewCount: 234,
     features: ["Tented Pavilion", "Desert Mesa", "Private Plunge", "Ultra-Exclusive"],
-    description: "Ten tented pavilions among the mesas, each with private plunge pools blending naturally into the dramatic desert surroundings - ultimate desert luxury.",
+    description: "Ten tented pavilions among the mesas, each with private plunge pools blending naturally into the dramatic desert surroundings, ultimate desert luxury.",
     sources: ["Condé Nast Traveler"],
     awards: ["Most Exclusive Pool Experience"]
   },
@@ -549,7 +554,7 @@ const _poolsData = [
     rating: 8.8,
     reviewCount: 1890,
     features: ["30th Floor", "360° Views", "Triple Infinity Edge", "Suite Exclusive"],
-    description: "An exclusive 30th-floor infinity pool with edges in three directions offering sweeping 360° views over Bangkok - available only to suite guests.",
+    description: "An exclusive 30th-floor infinity pool with edges in three directions offering sweeping 360° views over Bangkok, available only to suite guests.",
     sources: ["The Rooftop Guide"],
     awards: ["Best Rooftop Pool in Bangkok"]
   },
@@ -613,7 +618,7 @@ const _poolsData = [
     rating: 8.7,
     reviewCount: 1234,
     features: ["Beachfront", "Private Plunge", "Caribbean View", "White Sand"],
-    description: "Beachfront Pool Villas with private plunge pools just steps from the crystal-clear waters of Maundays Bay - ultimate Caribbean luxury.",
+    description: "Beachfront Pool Villas with private plunge pools just steps from the crystal-clear waters of Maundays Bay, ultimate Caribbean luxury.",
     sources: ["Condé Nast Traveler"],
     awards: ["Best Caribbean Pool Villa"]
   },
@@ -629,7 +634,7 @@ const _poolsData = [
     rating: 8.7,
     reviewCount: 345,
     features: ["Desert Luxury", "Private Veranda", "Chilled Plunge", "Stargazing"],
-    description: "Chilled plunge pools to beat the desert heat, with secret butler hatches and in-room ice cream stocked freezers - the ultimate Namibian desert oasis.",
+    description: "Chilled plunge pools to beat the desert heat, with secret butler hatches and in-room ice cream stocked freezers, the ultimate Namibian desert oasis.",
     sources: ["Condé Nast Traveler"],
     awards: ["Best Desert Pool Experience"]
   },
@@ -645,7 +650,7 @@ const _poolsData = [
     rating: 8.7,
     reviewCount: 234,
     features: ["1940s Style", "Salt Pans View", "Safari Camp", "Private Plunge"],
-    description: "Part flashback, part mirage - a beloved safari camp with 1940s style that added private plunge pools in 2020, overlooking the otherworldly salt pans.",
+    description: "Part flashback, part mirage, a beloved safari camp with 1940s style that added private plunge pools in 2020, overlooking the otherworldly salt pans.",
     sources: ["Condé Nast Traveler"],
     awards: ["Most Unique Safari Pool"]
   },
@@ -966,7 +971,7 @@ const _poolsData = [
     rating: 9.0,
     reviewCount: 3456,
     features: ["Beachfront", "DJ Sets", "Slim Aarons Aesthetic", "Rosé Culture"],
-    description: "The pool deck hub where mellow music accompanies a constant tinkle of ice in glasses and methuselahs of rosé - Slim Aarons-esque country club aesthetic.",
+    description: "The pool deck hub where mellow music accompanies a constant tinkle of ice in glasses and methuselahs of rosé, Slim Aarons-esque country club aesthetic.",
     sources: ["Condé Nast Traveller"],
     awards: ["CNT Editors' Choice", "Best Party Pool"]
   },
@@ -1078,7 +1083,7 @@ const _poolsData = [
     rating: 8.7,
     reviewCount: 2345,
     features: ["Museum Views", "Creative Hub", "Rooftop Bar", "Un-Dubai Vibe"],
-    description: "Forget glitz and glam - this cool un-Dubai hotel rooftop pool overlooks the Museum of the Future which lights up spectacularly in the evening.",
+    description: "Forget glitz and glam, this cool un-Dubai hotel rooftop pool overlooks the Museum of the Future which lights up spectacularly in the evening.",
     sources: ["Condé Nast Traveller"],
     awards: ["CNT Editors' Choice", "Best Alternative Dubai Pool"]
   },
@@ -1606,7 +1611,7 @@ location: "Kruger National Park",
     rating: 8.9,
     reviewCount: 2345,
     features: ["Indoor & Outdoor", "1970s Aesthetic", "Experimental Group", "Countryside"],
-    description: "Rare for the UK - two pools, indoor and outdoor, at this glossy Experimental Group property with swirly seventies design throughout.",
+    description: "Rare for the UK, two pools, indoor and outdoor, at this glossy Experimental Group property with swirly seventies design throughout.",
     sources: ["Condé Nast Traveller"],
     awards: ["CNT Editors' Choice", "Best UK Countryside Pool"]
   },
@@ -1670,7 +1675,7 @@ location: "Kruger National Park",
     rating: 9.3,
     reviewCount: 28450,
     features: ["Waterslide", "Shark Tank Slide", "Rapids", "Kid Friendly", "Aquarium"],
-    description: "Home to the iconic Leap of Faith - a near-vertical waterslide that plunges through a shark-filled lagoon. Aquaventure features over 30 slides including the world's largest waterslide.",
+    description: "Home to the iconic Leap of Faith, a near-vertical waterslide that plunges through a shark-filled lagoon. Aquaventure features over 30 slides including the world's largest waterslide.",
     sources: ["TripAdvisor Travelers' Choice", "Travel + Leisure"],
     awards: ["World's Best Waterpark", "Most Thrilling Hotel Slides"],
     kidFriendly: true,
@@ -1689,7 +1694,7 @@ location: "Kruger National Park",
     rating: 9.2,
     reviewCount: 15670,
     features: ["Waterslide", "Wave Pool", "Lazy River", "Kid Friendly", "Volcano Theme"],
-    description: "Direct access to Universal's Volcano Bay featuring the Ko'okiri Body Plunge - a 125-foot drop slide through a trap door, plus the Krakatau Aqua Coaster water roller coaster.",
+    description: "Direct access to Universal's Volcano Bay featuring the Ko'okiri Body Plunge, a 125-foot drop slide through a trap door, plus the Krakatau Aqua Coaster water roller coaster.",
     sources: ["TripAdvisor Travelers' Choice", "USA Today"],
     awards: ["Best Theme Park Waterslides", "Top Family Water Experience"],
     kidFriendly: true,
@@ -1708,7 +1713,7 @@ location: "Kruger National Park",
     rating: 9.4,
     reviewCount: 8920,
     features: ["Waterslide", "Wave Pool", "Thai Theming", "Kid Friendly", "Tower of Power"],
-    description: "Adjacent to Siam Park, voted the world's best waterpark multiple years running. Features the Tower of Power - a 28-meter vertical slide through a shark aquarium.",
+    description: "Adjacent to Siam Park, voted the world's best waterpark multiple years running. Features the Tower of Power, a 28-meter vertical slide through a shark aquarium.",
     sources: ["TripAdvisor Travelers' Choice", "Condé Nast Traveler"],
     awards: ["World's Best Waterpark 2023-2025", "Best Themed Water Experience"],
     kidFriendly: true,
@@ -1800,7 +1805,7 @@ location: "Kruger National Park",
     rating: 9.3,
     reviewCount: 3120,
     features: ["Infinity Pool", "Designer", "Philippe Starck", "Atlantic Views", "Dune du Pilat"],
-    description: "Philippe Starck masterpiece perched on a pine-covered hilltop next to Europe's tallest sand dune. Watch the tides flow in and out of the Bassin d'Arcachon - home of France's best oysters - with sandy islands winking in and out. Everyone claps when the sun sets.",
+    description: "Philippe Starck masterpiece perched on a pine-covered hilltop next to Europe's tallest sand dune. Watch the tides flow in and out of the Bassin d'Arcachon, home of France's best oysters, with sandy islands winking in and out. Everyone claps when the sun sets.",
     sources: ["Architectural Digest", "Condé Nast Traveller France"],
     awards: ["Best Designer Hotel Pool", "Most Unique French Pool"],
     websiteUrl: "https://lacoorniche.com",
@@ -1818,7 +1823,7 @@ location: "Kruger National Park",
     rating: 9.6,
     reviewCount: 1240,
     features: ["Infinity Pool", "World Record Height", "Rooftop", "City Skyline", "Sunset DJ Sets"],
-    description: "The world's highest infinity pool, perched 310 metres above sea level on the 76th floor of the world's tallest hotel. Part of the Tattu Japanese-fusion sky destination, this record-breaking pool offers panoramic views across Dubai Marina's glittering skyline, and transforms into a sunset DJ venue each evening.",
+    description: "The world's highest infinity pool, 310 metres up on the 76th floor of the world's tallest hotel. Part of the Tattu Japanese-fusion sky destination, this record-breaking pool offers panoramic views across Dubai Marina's glittering skyline, and transforms into a sunset DJ venue each evening.",
     sources: ["Travel + Leisure", "Wallpaper*", "The National"],
     awards: ["World's Highest Infinity Pool", "Best New Pool Opening 2025"],
     websiteUrl: "https://www.cieldubai.com",
@@ -2480,8 +2485,22 @@ const hotelUrls: Record<string, { websiteUrl: string; bookingUrl?: string }> = {
   "The Chancery Rosewood": { websiteUrl: "https://www.rosewoodhotels.com/en/the-chancery-rosewood", bookingUrl: "https://www.rosewoodhotels.com/en/the-chancery-rosewood" },
 }
 
-// Add kidFriendly, websiteUrl, and slug to pools
+// Listings whose old picture wasn't the pool (a bedroom, a flower, a sunset). They show a drawn
+// placeholder until we have a real one: add the photo, then take the id off this list.
+const PHOTO_PENDING = new Set([44, 50, 85, 91, 116])
+const PHOTO_PLACEHOLDER = "/images/pools/photo-on-its-way.jpg"
+
+// Kids: only say yes when a listing says so. Older listings used to default to "family friendly".
+function kidsPolicy(pool: { kidFriendly?: boolean; features: string[] }): Pool["kids"] {
+  if (pool.kidFriendly === true || pool.features.includes("Kid Friendly")) return "yes"
+  if (pool.kidFriendly === false || pool.features.includes("Adults Only")) return "adults"
+  return "ask"
+}
+
+// Add kids, websiteUrl, and slug to pools
 const poolsWithExtras = basePools.map(pool => {
+  const kids = kidsPolicy(pool)
+  const photoPending = PHOTO_PENDING.has(pool.id)
   const urls = hotelUrls[pool.hotel] || {
     websiteUrl: pool.websiteUrl || `https://www.google.com/search?q=${encodeURIComponent(pool.hotel + ' official website')}`,
     bookingUrl: pool.bookingUrl
@@ -2489,7 +2508,9 @@ const poolsWithExtras = basePools.map(pool => {
   return {
     ...pool,
     slug: generateSlug(pool.hotel, pool.id),
-    kidFriendly: pool.kidFriendly ?? !pool.features.includes("Adults Only"),
+    kids,
+    kidFriendly: kids === "yes",
+    ...(photoPending ? { photoPending, image: PHOTO_PLACEHOLDER } : {}),
     websiteUrl: pool.websiteUrl || urls.websiteUrl,
     bookingUrl: pool.bookingUrl || urls.bookingUrl
   }

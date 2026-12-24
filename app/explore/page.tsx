@@ -1,36 +1,29 @@
 import type { Metadata } from "next"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { WorldMap } from "@/components/world-map"
-import { NearbyPools } from "@/components/nearby-pools"
-import { SeasonalPicks } from "@/components/seasonal-picks"
-import { PoolCategories } from "@/components/pool-categories"
+import { Atlas } from "@/components/atlas/atlas"
+import { PoolStyles } from "@/components/pool-styles"
 import { PopularDestinations } from "@/components/popular-destinations"
-import { PoolSuperlatives } from "@/components/pool-superlatives"
-import { AwardsBadges } from "@/components/awards-badges"
+import { RecordHolders } from "@/components/record-holders"
 import { ComparePools } from "@/components/compare-pools"
-import { PoolHistory } from "@/components/pool-history"
 import { CookieConsent } from "@/components/cookie-consent"
 import { getCurrentEdition, siteStats } from "@/lib/editorial-calendar"
 
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: "Explore the World's Best Hotel Pools | Pool Atlas",
+  title: "World Map of the Best Hotel Pools, Month by Month | Pool Atlas",
   description:
-    "Browse the world's best hotel pools by map, season, style and destination. Compare pools side by side and find the record holders.",
+    "Every pool in our rankings on one world map. Pick a month to see where to swim, find the pools nearest you, and compare any two side by side.",
   alternates: { canonical: "/explore" },
 }
 
 const sections = [
   { id: "map", label: "Map" },
-  { id: "seasonal", label: "By season" },
   { id: "categories", label: "By style" },
   { id: "destinations", label: "By destination" },
-  { id: "superlatives", label: "Record holders" },
-  { id: "awards", label: "Awards" },
+  { id: "records", label: "Record holders" },
   { id: "compare", label: "Compare two pools" },
-  { id: "history", label: "History" },
 ]
 
 export default function ExplorePage() {
@@ -41,21 +34,19 @@ export default function ExplorePage() {
       <Header />
 
       <div className="pt-16">
-        <section className="pt-14 pb-10 md:pt-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-6xl font-semibold tracking-[-0.035em] leading-[1.02] text-foreground">
-              Explore
-            </h1>
-            <p className="mt-4 text-lg text-muted-foreground max-w-2xl leading-relaxed">
-              All {siteStats.poolCount} pools, by map, season, style and destination. Or put two side by side and decide.
-            </p>
-            <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-2">
+        <section className="pt-12 pb-10 md:pt-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+            <div>
+              <h1 className="font-[family-name:var(--font-display)] text-4xl md:text-6xl font-semibold tracking-[-0.035em] leading-[1.02] text-foreground">
+                The atlas
+              </h1>
+              <p className="mt-4 text-lg text-muted-foreground max-w-xl leading-relaxed">
+                All {siteStats.poolCount} pools in {siteStats.countryCount} countries. Press play and watch the swimming season move around the world!
+              </p>
+            </div>
+            <nav aria-label="On this page" className="flex flex-wrap gap-2">
               {sections.map((s) => (
-                <a
-                  key={s.id}
-                  href={`#${s.id}`}
-                  className="rounded-full border border-border px-4 py-2 text-sm text-foreground hover:border-foreground/40 hover:bg-secondary transition-colors"
-                >
+                <a key={s.id} href={`#${s.id}`} className="rounded-full border border-border px-4 py-2 text-sm text-foreground hover:border-foreground/40 hover:bg-secondary transition-colors">
                   {s.label}
                 </a>
               ))}
@@ -63,15 +54,11 @@ export default function ExplorePage() {
           </div>
         </section>
 
-        <WorldMap />
-        <NearbyPools />
-        <SeasonalPicks initialMonth={edition.month + 1} year={edition.year} />
-        <PoolCategories />
+        <Atlas initialMonth={edition.month + 1} year={edition.year} />
+        <PoolStyles />
         <PopularDestinations />
-        <PoolSuperlatives />
-        <AwardsBadges />
+        <RecordHolders />
         <ComparePools />
-        <PoolHistory />
       </div>
 
       <Footer />

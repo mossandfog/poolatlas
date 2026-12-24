@@ -7,7 +7,9 @@ const fmt = (iso: string) =>
 
 export function TravelGuides() {
   // Newest post leads; the next three follow, so the homepage always shows fresh writing
-  const newest = [...blogPosts].sort(
+  // Dated posts (a sale, a fair, a holiday) step aside once their moment has passed
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date())
+  const newest = blogPosts.filter((p) => !p.timelyUntil || today <= p.timelyUntil).sort(
     (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
   )
   const lead = newest[0]

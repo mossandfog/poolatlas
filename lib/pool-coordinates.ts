@@ -179,10 +179,10 @@ export function formatDistance(km: number, useMiles: boolean = true): string {
     if (miles < 1) {
       return `${Math.round(miles * 5280)} ft`
     }
-    return `${Math.round(miles)} mi`
+    return `${Math.round(miles).toLocaleString("en-US")} mi`
   }
   if (km < 1) {
     return `${Math.round(km * 1000)} m`
   }
-  return `${Math.round(km)} km`
+  return `${Math.round(km).toLocaleString("en-US")} km`
 }

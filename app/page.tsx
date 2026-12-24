@@ -3,6 +3,7 @@ import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
 import { FeaturedPool } from "@/components/featured-pool"
 import { TrendingPools } from "@/components/trending-pools"
+import { PlayBand } from "@/components/play-band"
 import { Top100List } from "@/components/top-100-list"
 import { TravelGuides } from "@/components/travel-guides"
 import { Newsletter } from "@/components/newsletter"
@@ -16,8 +17,8 @@ export const metadata: Metadata = { alternates: { canonical: "/" } }
 // Re-render hourly so the monthly cover and picks flip on their own without a deploy
 export const revalidate = 3600
 
-// The homepage does six things: the cover, its story, this month's picks,
-// the rankings, The Deep End and the newsletter. Everything else lives on /explore.
+// The homepage does seven things: the cover, its story, this month's picks,
+// the daily game and Find Your Pool, the rankings, The Deep End and the newsletter. Everything else lives on /explore.
 export default function Home() {
   const edition = getCurrentEdition()
 
@@ -32,6 +33,8 @@ export default function Home() {
       <FeaturedPool edition={edition} />
 
       <TrendingPools edition={edition} />
+
+      <PlayBand />
 
       <Top100List />
 

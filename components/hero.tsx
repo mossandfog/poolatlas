@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowDown } from "lucide-react"
 import { PoolSearch } from "@/components/pool-search"
+import { SurpriseMe } from "@/components/surprise-me"
 import { pools } from "@/lib/pool-data"
 import { siteStats, RANKINGS_REVIEWED, getSeasonNote, type Edition } from "@/lib/editorial-calendar"
 import { HERO_FILM } from "@/lib/hero-film"
@@ -17,7 +18,7 @@ export function Hero({ edition }: { edition: Edition }) {
   const film = hf && filmPool ? hf : null
 
   return (
-    <section className="relative bg-background">
+    <section className="relative overflow-x-clip bg-background">
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:min-h-[min(86vh,860px)]">
         {/* Cover photo: first on mobile, bleeds off the right edge on desktop */}
         <figure className="relative lg:order-2 m-0">
@@ -90,13 +91,16 @@ export function Hero({ edition }: { edition: Edition }) {
             <PoolSearch />
           </div>
 
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
           <a
             href="#rankings"
-            className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors self-start"
+            className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors"
           >
             <ArrowDown className="w-4 h-4" />
             Browse all {siteStats.poolCount} pools
           </a>
+          <SurpriseMe />
+          </div>
         </div>
       </div>
     </section>

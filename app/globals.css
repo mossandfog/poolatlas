@@ -292,3 +292,13 @@ html[data-season="summer"]:not(.dark) {
 [class*="--font-display"] { font-optical-sizing: auto; }
 [class*="--font-display"].font-bold, [class*="--font-display"].font-semibold { font-weight: 500; }
 [class*="--font-display"][class*="tracking-"] { letter-spacing: -0.012em; }
+
+/* The atlas: water takes its color from the season's palette, night is a soft shade over it */
+.pa-map { background: color-mix(in oklch, var(--primary) 16%, var(--background)); }
+.dark .pa-map { background: color-mix(in oklch, var(--primary) 26%, var(--background)); }
+.pa-night { fill: oklch(0.25 0.06 250); fill-opacity: .14; }
+.dark .pa-night { fill: oklch(0.05 0.03 255); fill-opacity: .3; }
+.pa-pin circle { transition: r 160ms ease-out; }
+.pa-pin:focus-visible circle:last-of-type { stroke: var(--foreground); stroke-width: 3; }
+@media (hover: hover) { .pa-pin:hover circle:last-of-type { stroke: var(--foreground); } }
+@media (prefers-reduced-motion: reduce) { .pa-pin circle { transition: none; } }

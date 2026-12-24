@@ -58,7 +58,7 @@ Always provide specific pool recommendations with their rank, rating, and why th
           
           // Filter by kid friendly
           if (kidFriendly !== null && kidFriendly !== undefined) {
-            results = results.filter(p => p.kidFriendly === kidFriendly)
+            results = results.filter(p => p.kids === (kidFriendly ? "yes" : "adults"))
           }
           
           // Filter by features
@@ -104,7 +104,7 @@ Always provide specific pool recommendations with their rank, rating, and why th
               location: `${p.location}, ${p.country}`,
               rating: p.rating,
               features: p.features,
-              kidFriendly: p.kidFriendly,
+              kids: p.kids === "ask" ? "not confirmed, ask the hotel" : p.kids === "yes" ? "welcome" : "adults preferred",
               description: p.description,
               awards: p.awards || []
             }))
