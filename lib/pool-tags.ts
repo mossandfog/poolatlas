@@ -41,7 +41,7 @@ const RAW: Record<number, string> = {
   51: "l|hr", 52: "o|vrq", 53: "o|qva", 54: "g|qrh", 55: "o|pa", 56: "o|p", 57: "j|qr", 58: "g|qra", 59: "c|rah", 60: "c|pa",
   61: "o|pL", 62: "o|vhra", 63: "c|pa", 64: "s|vaq", 65: "o|hr", 66: "j|q", 67: "j|var", 68: "oj|vqw", 69: "so|a", 70: "o|qr",
   71: "c|aq", 72: "o|vrw", 73: "c|h", 74: "o|arL", 75: "l|ar", 76: "g|qaL", 77: "o|vr", 78: "o|qr", 79: "o|awL", 80: "o|vq",
-  81: "o|vra", 82: "o|vrq", 83: "g|rqa", 84: "o|rq", 85: "o|r", 86: "dm|qw", 87: "ds|q", 88: "m|rwqa", 89: "c|hLa", 90: "c|pa",
+  81: "o|vra", 82: "o|vrq", 83: "g|rqa", 84: "o|rq", 86: "dm|qw", 87: "ds|q", 88: "m|rwqa", 89: "c|hLa", 90: "c|pa",
   91: "o|r", 92: "o|wr", 93: "g|hqa", 94: "o|wq", 96: "o|hr", 97: "g|aw", 98: "o|q", 99: "o|hq", 100: "jm|r",
   101: "o|fp", 102: "g|f", 103: "o|fp", 104: "g|fp", 105: "o|hr", 106: "md|qra", 107: "o|qr", 108: "o|ar", 110: "co|p",
   111: "dm|var", 112: "c|ph", 113: "c|La", 114: "c|wa", 115: "c|wah", 116: "m|qwL", 117: "s|vrq", 118: "o|rwq", 119: "mg|qhr", 120: "om|qw",

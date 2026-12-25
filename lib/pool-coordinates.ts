@@ -87,7 +87,6 @@ export const poolCoordinates: Record<number, { lat: number; lng: number }> = {
   82: { lat: 5.6, lng: 73.0 }, // Alila Kothaifaru, Maldives
   83: { lat: 43.42, lng: 10.95 }, // Borgo Pignano, Tuscany
   84: { lat: 36.46, lng: 25.38 }, // Erosantorini
-  85: { lat: 38.2, lng: 20.5 }, // Villa Althea, Kefalonia
   86: { lat: -22.91, lng: -68.2 }, // Tierra Atacama, Chile
   87: { lat: -22.5, lng: 17.35 }, // Omaanda, Namibia
   88: { lat: 46.67, lng: 11.13 }, // Miramonti, Merano

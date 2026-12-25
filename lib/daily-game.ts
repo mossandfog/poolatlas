@@ -13,9 +13,9 @@ const LAUNCH = Date.UTC(2026, 11, 23)
 // game. To change it, add a line that starts a few days after you publish: games already played, or
 // open on someone's phone, keep their pools. The last line that has started is the one in use.
 const SIT_OUT: { from: number; ids: number[] }[] = [
-  { from: 1, ids: [21, 25, 44, 50, 85, 91, 97, 98, 102, 103, 104, 112, 113, 114, 115, 116, 117] },
+  { from: 1, ids: [21, 25, 44, 50, 91, 97, 98, 102, 103, 104, 112, 113, 114, 115, 116, 117] },
   // Dec 29, 2026: seven pools with new photos join
-  { from: 7, ids: [21, 25, 44, 85, 97, 113, 114, 115, 116, 117] },
+  { from: 7, ids: [21, 25, 44, 97, 113, 114, 115, 116, 117] },
 ]
 const eraFor = (n: number) => SIT_OUT.reduce((a, b) => (n >= b.from ? b : a))
 const playable = (ids: number[]) => pools.filter((p) => !p.photoPending && !ids.includes(p.id) && poolCoordinates[p.id])

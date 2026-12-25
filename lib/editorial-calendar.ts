@@ -47,7 +47,7 @@ export const editorialCalendar: Record<number, MonthPlan> = {
   3: {
     featuredId: 17, // Mandarin Oriental Marrakech
     featuredWhy: "April in Marrakech: orange blossom, Atlas views, and pool weather before the heat arrives.",
-    pickIds: [5, 62, 10, 27, 85],
+    pickIds: [5, 62, 10, 27, 1],
     picksWhy: "Desert spring, an early Mediterranean opening, and cherry blossom season in Tokyo",
   },
   4: {
