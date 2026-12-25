@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
+import { GoldenHour } from "@/components/golden-hour"
 import { FeaturedPool } from "@/components/featured-pool"
 import { TrendingPools } from "@/components/trending-pools"
 import { PlayBand } from "@/components/play-band"
@@ -17,7 +18,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } }
 // Re-render hourly so the monthly cover and picks flip on their own without a deploy
 export const revalidate = 3600
 
-// The homepage does seven things: the cover, its story, this month's picks,
+// The homepage does eight things: the cover, the sunset happening right now, the Pool of the Month, this month's picks,
 // the daily game and Find Your Pool, the rankings, The Deep End and the newsletter. Everything else lives on /explore.
 export default function Home() {
   const edition = getCurrentEdition()
@@ -29,6 +30,8 @@ export default function Home() {
       <div className="pt-16">
         <Hero edition={edition} />
       </div>
+
+      <GoldenHour />
 
       <FeaturedPool edition={edition} />
 

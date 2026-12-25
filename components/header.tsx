@@ -23,8 +23,14 @@ export function Header() {
   useEffect(() => {
     setIsMounted(true)
     const onSaved = () => setBob((n) => n + 1)
+    // The footer's "Submit a pool" opens the form that lives here
+    const onSubmit = () => setIsSubmitModalOpen(true)
     window.addEventListener("pa:saved", onSaved)
-    return () => window.removeEventListener("pa:saved", onSaved)
+    window.addEventListener("pa:submit-pool", onSubmit)
+    return () => {
+      window.removeEventListener("pa:saved", onSaved)
+      window.removeEventListener("pa:submit-pool", onSubmit)
+    }
   }, [])
 
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -44,7 +50,7 @@ export function Header() {
   }
 
   return (
-    <header className="site-header fixed top-0 left-0 right-0 z-50 bg-card shadow-md border-b border-border">
+    <header className="site-header fixed top-0 left-0 right-0 z-50 bg-card border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <a 
@@ -111,12 +117,8 @@ export function Header() {
                 </span>
               )}
             </button>
-            <Button 
-              size="sm" 
-              className="rounded-full shadow-sm"
-              onClick={() => setIsSubmitModalOpen(true)}
-            >
-              Submit a Pool
+            <Button asChild size="sm" className="rounded-full px-4 shadow-none">
+              <a href="/dive">Dive in</a>
             </Button>
           </nav>
 
@@ -168,14 +170,8 @@ export function Header() {
                     </span>
                   )}
                 </button>
-                <Button 
-                  className="flex-1 rounded-full shadow-sm"
-                  onClick={() => {
-                    setIsMenuOpen(false)
-                    setIsSubmitModalOpen(true)
-                  }}
-                >
-                  Submit a Pool
+                <Button asChild className="flex-1 rounded-full shadow-none">
+                  <a href="/dive">Dive in</a>
                 </Button>
               </div>
             </div>

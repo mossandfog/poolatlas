@@ -50,6 +50,8 @@ export type Placement =
   | "map_card"
   /** The Pool Cup: the champion */
   | "pool_cup"
+  /** Dive in, the full-screen feed */
+  | "dive"
   | "find_match"
   | "compare"
   | "play_recap"

@@ -135,7 +135,7 @@ export function Splash() {
     <>
       <canvas ref={canvas} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" style={{ visibility: "hidden" }} />
       {ready ? (
-        <button type="button" onClick={splash} className="absolute left-1/2 top-6 z-10 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-background/80 px-4 py-2 text-sm font-medium text-foreground backdrop-blur-sm transition-colors hover:bg-background max-sm:left-4 max-sm:top-[4.25rem] max-sm:translate-x-0">
+        <button type="button" onClick={splash} className="absolute left-1/2 top-4 z-10 inline-flex h-11 -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-background/90 px-4 text-sm font-semibold text-foreground transition-colors hover:bg-background sm:top-6">
           <Droplet className="h-4 w-4" />Make a splash
         </button>
       ) : null}

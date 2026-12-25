@@ -223,6 +223,24 @@ html[data-pool-nav] .site-header { view-transition-name: site-header; }
 .pa-duel[data-duel="sunk"]::after { opacity: .85; }
 @keyframes pa-duel-in { from { opacity: 0; transform: translateY(10px); } }
 
+/* Dive in. Photos are wider than a phone (or taller than a laptop), so each one drifts slowly
+   across its hidden edges and you get to see the whole pool. */
+.pa-drift img { position: absolute; top: 0; left: 0; max-width: none; object-fit: cover; }
+@media (orientation: portrait) {
+  .pa-drift img { height: 100%; width: auto; min-width: 100%; transform: translateX(calc((100vw - 100%) / 2)); }
+  .pa-drift[data-on] img { animation: pa-drift-x 44s ease-in-out infinite; }
+}
+@media (orientation: landscape) {
+  .pa-drift img { width: 100%; height: auto; min-height: 100%; transform: translateY(calc((100dvh - 100%) / 2)); }
+  .pa-drift[data-on] img { animation: pa-drift-y 36s ease-in-out infinite; }
+}
+@keyframes pa-drift-x { 0%, 100% { transform: translateX(calc((100vw - 100%) / 2)); } 30% { transform: translateX(calc(100vw - 100%)); } 75% { transform: translateX(0); } }
+@keyframes pa-drift-y { 0%, 100% { transform: translateY(calc((100dvh - 100%) / 2)); } 30% { transform: translateY(calc(100dvh - 100%)); } 75% { transform: translateY(0); } }
+.pa-surfaced { opacity: 0; transform: translateY(18px); transition: opacity 500ms ease-out, transform 700ms cubic-bezier(.2,.7,.2,1); }
+.pa-surfaced[data-on] { opacity: 1; transform: none; }
+.pa-nudge { animation: pa-nudge 1800ms ease-in-out 3; }
+@keyframes pa-nudge { 50% { transform: translateY(-7px); } }
+
 /* 3. Rows and cards rise into place as they scroll into view.
    Pure CSS scroll timelines: no JavaScript, and browsers without
    support simply show everything as normal. */
@@ -242,7 +260,9 @@ html[data-pool-nav] .site-header { view-transition-name: site-header; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .pa-ripple[data-saved="true"]::after, .pa-ripple[data-saved="true"] svg, .pa-pop, .pa-bob { animation: none; }
   .pa-surface > * { animation: none !important; }
-  .pa-duel { animation: none; transition: none; }
+  .pa-duel, .pa-nudge { animation: none; transition: none; }
+  .pa-drift[data-on] img { animation: none; }
+  .pa-surfaced { opacity: 1; transform: none; transition: none; }
 }
 
 /* Collapse ad slots AdSense leaves unfilled, so they never leave an empty box */

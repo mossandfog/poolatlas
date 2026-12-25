@@ -17,7 +17,7 @@ export function unproject(x: number, y: number) {
 }
 
 /** Where the sun is directly overhead right now (good to about a degree) */
-function subsolar(date: Date) {
+export function subsolar(date: Date) {
   const day = (Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) - Date.UTC(date.getUTCFullYear(), 0, 0)) / 86400000
   const b = (2 * Math.PI * (day - 81)) / 364
   const eot = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b)

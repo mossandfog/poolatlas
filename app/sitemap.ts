@@ -49,6 +49,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/dive`,
+      changeFrequency: "daily" as const,
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/play/cup`,
       changeFrequency: "monthly" as const,
       priority: 0.8,

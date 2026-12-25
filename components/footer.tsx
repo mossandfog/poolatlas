@@ -1,5 +1,6 @@
 import { Waves, Mail, MapPin } from "lucide-react"
 import Image from "next/image"
+import { SubmitPoolLink } from "@/components/submit-pool-link"
 
 export function Footer() {
   return (
@@ -60,6 +61,7 @@ export function Footer() {
           <div>
             <h4 className="font-semibold text-foreground mb-4">Explore</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
+              <li><a href="/dive" className="hover:text-primary transition-colors py-1 inline-block">Dive in</a></li>
               <li><a href="/blog" className="hover:text-primary transition-colors py-1 inline-block">The Deep End</a></li>
               <li><a href="/explore#map" className="hover:text-primary transition-colors py-1 inline-block">World map</a></li>
               <li><a href="/find" className="hover:text-primary transition-colors py-1 inline-block">Find your pool</a></li>
@@ -75,6 +77,7 @@ export function Footer() {
             <h4 className="font-semibold text-foreground mb-4">Company</h4>
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li><a href="/about" className="hover:text-primary transition-colors py-1 inline-block">About</a></li>
+              <li><SubmitPoolLink className="hover:text-primary transition-colors py-1 inline-block" /></li>
               <li><a href="/for-hotels" className="hover:text-primary transition-colors py-1 inline-block">For hotels</a></li>
               <li><a href="/badges" className="hover:text-primary transition-colors py-1 inline-block">Hotel badges</a></li>
               <li><a href="/press" className="hover:text-primary transition-colors py-1 inline-block">Press</a></li>

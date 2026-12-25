@@ -1,8 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowDown } from "lucide-react"
+import { ArrowDown, Shuffle } from "lucide-react"
 import { PoolSearch } from "@/components/pool-search"
-import { SurpriseMe } from "@/components/surprise-me"
 import { pools } from "@/lib/pool-data"
 import { siteStats, RANKINGS_REVIEWED, getSeasonNote, type Edition } from "@/lib/editorial-calendar"
 import { HERO_FILM } from "@/lib/hero-film"
@@ -99,7 +98,10 @@ export function Hero({ edition }: { edition: Edition }) {
             <ArrowDown className="w-4 h-4" />
             Browse all {siteStats.poolCount} pools
           </a>
-          <SurpriseMe />
+          <Link href="/dive?go=any" className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors">
+            <Shuffle className="w-4 h-4" />
+            Surprise me
+          </Link>
           </div>
         </div>
       </div>

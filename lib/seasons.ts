@@ -63,7 +63,7 @@ const DESERT_SW = [...r(4, 6), ...r(9, 10)] // Utah and Arizona: spring and fall
 const NE_US_SUMMER = r(6, 9)
 const MIAMI = r(11, 4) // dry season, outside hurricane season
 
-const seasons: Record<number, PoolSeason> = {
+export const seasons: Record<number, PoolSeason> = {
   1: { best: MED_SUMMER }, // Santorini
   2: { best: ALL }, // Singapore
   3: { best: BALI },
