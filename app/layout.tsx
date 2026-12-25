@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     description: 'The world\'s best hotel pools, ranked by our editors and checked against the travel press. Infinity edges, rooftops, desert pools and lagoons in nearly 50 countries.',
     images: [
       {
-        url: '/images/og-image.jpg',
+        url: '/images/share-home.jpg',
         width: 1200,
         height: 630,
         alt: 'Pool Atlas - Best Hotel Swimming Pools Worldwide',
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Pool Atlas | Best Hotel Swimming Pools Worldwide',
     description: 'The world\'s best hotel pools, ranked by our editors and checked against the travel press.',
-    images: ['/images/og-image.jpg'],
+    images: ['/images/share-home.jpg'],
   },
   
 }

@@ -4,7 +4,6 @@ import { ArrowUpRight, Star } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { pools } from "@/lib/pool-data"
 import type { Edition } from "@/lib/editorial-calendar"
-import { HERO_FILM } from "@/lib/hero-film"
 import { PoolPass } from "@/components/pool-pass"
 
 // The cover story. When the hero shows a film, this section carries the Pool of the Month's photograph too.
@@ -40,18 +39,16 @@ export function FeaturedPool({ edition }: { edition: Edition }) {
         </div>
 
         <div className="min-w-0 lg:col-span-7">
-          {HERO_FILM && (
-            <Link href={`/pools/${pool.slug}`} className="group mb-8 block relative aspect-[16/10] overflow-hidden rounded-2xl bg-muted" data-pool-card>
-              <Image
-                src={pool.image}
-                alt={`${pool.name} at ${pool.hotel}, ${pool.location}`}
-                fill
-                sizes="(min-width: 1024px) 52vw, 100vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-                data-pool-photo
-              />
-            </Link>
-          )}
+          <Link href={`/pools/${pool.slug}`} className="group mb-8 block relative aspect-[16/10] overflow-hidden rounded-2xl bg-muted" data-pool-card>
+            <Image
+              src={pool.image}
+              alt={`${pool.name} at ${pool.hotel}, ${pool.location}`}
+              fill
+              sizes="(min-width: 1024px) 52vw, 100vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+              data-pool-photo
+            />
+          </Link>
           <p className="font-[family-name:var(--font-display)] text-2xl md:text-[1.75rem] leading-snug tracking-[-0.01em] text-foreground text-pretty">
             {edition.featuredWhy}
           </p>

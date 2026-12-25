@@ -9,6 +9,7 @@ import { Top100List } from "@/components/top-100-list"
 import { TravelGuides } from "@/components/travel-guides"
 import { Newsletter } from "@/components/newsletter"
 import { Footer } from "@/components/footer"
+import { DepthMarker } from "@/components/water/depth-marker"
 import { CookieConsent } from "@/components/cookie-consent"
 import { AdBanner } from "@/components/ad-unit"
 import { getCurrentEdition } from "@/lib/editorial-calendar"
@@ -48,6 +49,8 @@ export default function Home() {
       <Newsletter />
 
       <Footer />
+
+      <DepthMarker />
 
       <CookieConsent />
     </main>

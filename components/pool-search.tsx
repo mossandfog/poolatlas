@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useRef, useEffect } from "react"
+import { createPortal } from "react-dom"
 import { useChat } from "@ai-sdk/react"
 import { DefaultChatTransport } from "ai"
 import { Search, X, Send, Loader2, MapPin, Heart, Users, Waves, Mountain, Building2, Sunrise, PalmtreeIcon } from "lucide-react"
@@ -89,7 +90,7 @@ export function PoolSearch() {
       <div
         className={`w-full flex items-center gap-3 px-5 py-3.5 bg-card border-2 rounded-2xl shadow-lg transition-all cursor-text ${
           isFocused 
-            ? "border-primary shadow-xl shadow-primary/10 rounded-b-none" 
+            ? "border-primary shadow-xl shadow-primary/10 rounded-t-none" 
             : "border-primary/20 hover:border-primary/40 hover:shadow-xl"
         }`}
         onClick={() => {
@@ -116,14 +117,14 @@ export function PoolSearch() {
               setInputValue("")
             }
           }}
-          placeholder="Search a place, a hotel or a kind of pool"
-          className="flex-1 bg-transparent text-foreground placeholder:text-muted-foreground focus:outline-none text-base"
+          placeholder="Search a place or a kind of pool"
+          className="min-w-0 flex-1 bg-transparent text-foreground placeholder:text-muted-foreground focus:outline-none text-base"
         />
       </div>
 
       {/* Styled Dropdown */}
       {isFocused && !isOpen && (
-        <div className="absolute left-0 right-0 top-full bg-card border-2 border-t-0 border-primary rounded-b-2xl shadow-xl shadow-primary/10 overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+        <div className="absolute left-0 right-0 bottom-full bg-card text-foreground border-2 border-b-0 border-primary rounded-t-2xl shadow-xl shadow-primary/10 overflow-hidden z-50 animate-in fade-in slide-in-from-bottom-2 duration-150">
           {/* Quick Categories */}
           <div className="p-4 border-b border-border">
             <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-3">Quick Search</p>
@@ -178,7 +179,7 @@ export function PoolSearch() {
       )}
 
       {/* Modal Chat Interface */}
-      {isOpen && (
+      {isOpen && createPortal(
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4">
           <div 
             className="fixed inset-0 bg-foreground/20 backdrop-blur-sm"
@@ -281,7 +282,8 @@ export function PoolSearch() {
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   )

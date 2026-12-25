@@ -331,3 +331,50 @@ html[data-season="summer"]:not(.dark) {
 .pa-pin:focus-visible circle:last-of-type { stroke: var(--foreground); stroke-width: 3; }
 @media (hover: hover) { .pa-pin:hover circle:last-of-type { stroke: var(--foreground); } }
 @media (prefers-reduced-motion: reduce) { .pa-pin circle { transition: none; } }
+
+/* The homepage pool (components/water/home-pool.tsx). The still version is plain CSS and is what shows before the
+   water starts, without WebGL2, and for reduced motion. data-light follows the visitor's own clock. */
+.pa-pool { --floor: oklch(0.27 0.08 245); position: relative; z-index: 1; isolation: isolate; height: min(calc(100svh - 4rem), 60rem); min-height: 38rem; touch-action: pan-y; }
+.pa-pool[data-light="night"] { --floor: oklch(0.96 0.03 195); }
+.pa-pool-still, .pa-pool-water { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pa-pool-still { z-index: -2; bottom: 3.9rem; height: auto; border-radius: 0 0 45% 55% / 0 0 1.75rem 2.5rem; background: repeating-linear-gradient(90deg, rgb(255 255 255 / .09) 0 1px, transparent 1px 22px), repeating-linear-gradient(0deg, rgb(255 255 255 / .09) 0 1px, transparent 1px 22px), linear-gradient(200deg, #0d99c4, #57d9de); border-bottom: 13px solid #f3f1ea; }
+.pa-pool[data-light="sunset"] .pa-pool-still { background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / .08) 0 1px, transparent 1px 22px), repeating-linear-gradient(0deg, rgb(255 255 255 / .08) 0 1px, transparent 1px 22px), linear-gradient(200deg, #ff9580, #ccb3bd 45%, #4dbdc2); }
+.pa-pool[data-light="night"] .pa-pool-still { background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / .04) 0 1px, transparent 1px 22px), repeating-linear-gradient(0deg, rgb(255 255 255 / .04) 0 1px, transparent 1px 22px), linear-gradient(200deg, #04203a, #0c6f80); }
+.pa-pool-water { z-index: -1; opacity: 0; transition: opacity .7s ease; }
+.pa-pool[data-live] .pa-pool-water { opacity: 1; }
+.pa-pool[data-live] .pa-pool-still { opacity: 0; transition: opacity .3s ease .7s; }
+.pa-pool-body { max-width: 86rem; margin-inline: auto; height: 100%; padding: clamp(1.75rem, 6svh, 4rem) 1rem 8.25rem; display: flex; flex-direction: column; color: var(--floor); transition: color .9s ease; pointer-events: none; }
+.pa-pool-body:focus-within { position: relative; z-index: 2; }
+.pa-pool-body :is(a, [data-dry]) { pointer-events: auto; }
+.pa-pool-title { font-family: var(--font-display); font-weight: 500; font-size: clamp(3.4rem, min(18.6vw, 11.4svh), 6.5rem); line-height: .92; letter-spacing: -.045em; max-width: 9.5em; text-wrap: balance; user-select: none; -webkit-user-select: none; }
+.pa-pool[data-live] .pa-pool-title { color: transparent; transition: color .5s ease .15s; }
+.pa-pool-line { margin-top: auto; font-size: 1.125rem; font-weight: 600; }
+.pa-pool-deck { position: absolute; inset-inline: 0; bottom: 0; max-width: 86rem; margin-inline: auto; padding: 0 1rem .5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.pa-ring { position: absolute; right: max(1.25rem, calc((100vw - 86rem) / 2 + 2rem)); bottom: 19rem; width: clamp(7.5rem, 15vw, 13.5rem); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; will-change: transform; }
+.pa-ring g { transform-origin: 100px 100px; }
+.pa-ring:active { cursor: grabbing; }
+.pa-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pa-ring span { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.05rem, 1.9vw, 1.7rem); letter-spacing: -.02em; line-height: .95; text-align: center; max-width: 2.4em; color: var(--floor); }
+.pa-ring:focus-visible { outline: 3px solid var(--floor); outline-offset: 6px; }
+.pa-pool[data-light="night"] .pa-ring svg { filter: brightness(.78) saturate(.9); }
+.pa-pool[data-leaving] .pa-pool-body, .pa-pool[data-leaving] .pa-ring span { opacity: 0; transition: opacity .35s ease; }
+@media (min-width: 640px) { .pa-pool-title { font-size: clamp(5rem, min(10.2vw, 18svh), 10.2rem); line-height: .9; } .pa-pool-body, .pa-pool-deck { padding-inline: 2rem; } .pa-pool-deck { padding-bottom: .75rem; } .pa-ring { bottom: 10.5rem; } .pa-pool-body { padding-bottom: 10rem; } }
+
+/* The deep end (components/water/deep-end.tsx): the foot of every page */
+.pa-deep { position: relative; display: flow-root; isolation: isolate; overflow: clip; color: oklch(0.93 0.03 200); --muted-foreground: oklch(0.84 0.045 205); --foreground: oklch(0.98 0.01 200); --primary: oklch(0.88 0.12 190); --border: rgb(255 255 255 / .22); }
+.pa-deep-still { position: absolute; inset: 1.5rem 0 0; z-index: -2; border-top: 13px solid #e9ece9; border-radius: 55% 45% 0 0 / 2.5rem 1.5rem 0 0; background: linear-gradient(#0b6075, #06253c 45%, #04172c); }
+.pa-deep[data-live] .pa-pool-water { opacity: 1; }
+.pa-deep[data-live] .pa-deep-still { opacity: 0; transition: opacity .3s ease .7s; }
+.pa-deep-mark { display: block; width: min(88rem, calc(100% - 2rem)); height: auto; margin: 0 auto 5.5rem; opacity: .28; transition: opacity .5s ease; user-select: none; pointer-events: none; }
+.pa-deep[data-live] .pa-deep-mark { opacity: 0; }
+
+/* Depth marker, homepage only */
+.pa-depth { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; display: flex; flex-direction: row-reverse; align-items: center; gap: .75rem; opacity: 0; visibility: hidden; transform: translateY(1rem); transition: opacity .3s ease, transform .3s ease, visibility .3s; }
+.pa-depth[data-shown] { opacity: 1; visibility: visible; transform: none; }
+.pa-depth-tile { display: grid; place-items: center; align-content: center; width: 3.5rem; height: 3.5rem; border-radius: .3rem; background: #fbfaf5; color: oklch(0.3 0.09 245); box-shadow: inset 0 0 0 3px #fbfaf5, inset 0 0 0 4.5px currentColor, 0 2px 10px rgb(0 20 40 / .28); line-height: 1; transition: transform .25s ease; }
+.pa-depth:hover .pa-depth-tile { transform: translateY(-3px); }
+.pa-depth-tile b { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; letter-spacing: -.02em; }
+.pa-depth-tile i { font-style: normal; font-size: .7rem; font-weight: 700; margin-top: .1rem; }
+.pa-depth-note { border-radius: 99rem; background: #fbfaf5; color: oklch(0.3 0.09 245); padding: .6rem 1rem; font-size: .875rem; font-weight: 600; animation: pa-headline-in .4s ease both; }
+@media (min-width: 640px) { .pa-depth { right: 1.5rem; bottom: 1.5rem; } }
+@media (prefers-reduced-motion: reduce) { .pa-depth, .pa-depth-tile { transition: none; } .pa-depth-note { animation: none; } }
