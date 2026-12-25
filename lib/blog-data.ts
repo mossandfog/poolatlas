@@ -20,14 +20,11 @@ export interface BlogPost {
   updatedAt?: string
   /** Questions answered at the end of the post, also published as FAQPage structured data */
   faq?: { q: string; a: string }[]
+  /** For dated posts: the last day (Pacific) this can lead the homepage. It stays on /blog. */
+  timelyUntil?: string
   /** Skip the automatic "Stay at the pools in this story" box (posts whose deal cards already book each hotel) */
   hideBookingBox?: boolean
-  /**
-   * For posts tied to a date (a sale, an event, a holiday). After this day (Pacific, inclusive)
-   * the post stops leading the homepage and The Deep End, and shows `timelyNote` under its byline.
-   */
-  timelyUntil?: string
-  /** Shown on the post once `timelyUntil` has passed */
+  /** Shown on the post, and the post drops behind current ones on /blog, once `timelyUntil` has passed */
   timelyNote?: string
   /**
    * Not on the live site yet: hidden from poolatlas.io (lists, sitemap, feed and its own page)
@@ -170,8 +167,113 @@ Half of this list runs on a summer season, and the best rooms at a hotel everyon
     `
   },
   {
+    slug: "where-to-swim-2027-month-by-month",
+    title: "Where to Swim in 2027: A Hotel Pool for Every Month",
+    seoTitle: "Where to Swim in 2027: The Best Hotel Pool for Every Month",
+    seoDescription: "Twelve months, twelve hotel pools, each one at its best. Rio in January, AlUla in March, the Serengeti in June, Lake Como in September, and when to book them.",
+    keywords: ["where to travel in 2027", "best hotel pools 2027", "best time to visit by month", "where to go each month 2027", "warm weather trips by month", "best pools in the world"],
+    excerpt: "Somewhere in the world, right now, a great pool is having its best week of the year. Here is where to find it in each month of 2027.",
+    category: "Guide",
+    readTime: "8 min read",
+    image: "/images/pools/pool-huvafen-fushi-salt-pool.jpg",
+    publishedAt: "2026-12-22",
+    featured: true,
+    hideBookingBox: true,
+    faq: [
+      { q: "Where is the best place to swim in January?", a: "Rio de Janeiro is in high summer, the Caribbean is dry, and the Maldives has clear skies. Our January pick is the Copacabana Palace, where the pool area was redesigned in late 2026." },
+      { q: "When do hotel pools open in the Mediterranean?", a: "Many Mediterranean hotels close for the winter and reopen between March and May. The water and the weather are at their best from June to September, and September is the month we'd choose." },
+      { q: "How far ahead should we book?", a: "For small lodges and hotels with a short season, such as safari camps and Lake Como, six months or more is sensible. City hotels and big resorts are usually easier closer in." },
+    ],
+    author: {
+      name: "Pool Atlas Editorial",
+      role: "Travel Planning"
+    },
+    content: `
+Pools keep a calendar. The same infinity edge that's perfect in June can be shuttered in January, and a desert canyon that's too hot to touch in July is heaven by March. We track the best months for every pool on our list, so we pulled out twelve, one for each month of 2027, all of them at their peak.
+
+If your dates are fixed, skip to your month. If they aren't, [press play on our map](/explore#map) and watch the season travel around the world. It's oddly soothing!
+
+## January: Rio de Janeiro
+
+Brazil is in full summer, and its most famous pool has news. Copacabana Palace, A Belmond Hotel reopened its Pool Wing in late 2026 after 19 months of work, and the pool area was redrawn along with it, with a curving blue mosaic across the floor of the pool and a new bar beside it. It's all still wrapped around a 1923 palace with the beach across the street. One date to know: Carnival runs February 5 to 9 this year, which is early, so go in January for the heat without the crush.
+
+{{pool:16:1}}
+
+## February: The Maldives
+
+February sits in the middle of the dry season, when the sky and the lagoon settle into matching blues. Huvafen Fushi's pool runs right to the edge of the ocean, and at night fiber-optic lights turn the floor into a second set of stars. It's a Valentine's trip that needs no planning beyond the flight.
+
+{{pool:12:2}}
+
+## March: AlUla, Saudi Arabia
+
+Banyan Tree AlUla set its Rock Pool into the floor of a sandstone canyon, and March gives you warm days without the furnace. Ramadan is expected to end around March 9, so the second half of the month is the easier time to visit. Go early in the morning, when the walls start to glow.
+
+{{pool:125:3}}
+
+## April: Marrakech
+
+Orange blossom, mild afternoons and snow still on the Atlas Mountains. The Mandarin Oriental is ten minutes from the medina and feels like a different country, with a huge main pool set among ponds and gardens. If you'd rather keep your swim to yourself, the villas have pools too.
+
+{{pool:17:4}}
+
+## May: Canyon Point, Utah
+
+Amangiri's pool wraps around a wall of ancient rock, and May catches the desert before the serious heat. Mornings are for hiking, and the middle of the day is for floating very still and looking up.
+
+{{pool:5:5}}
+
+## June: The Serengeti
+
+The dry season begins, the grass thins, and the animals come to water. At the Four Seasons lodge the water in question is directly below the infinity pool, and elephants stop by for a morning drink. We can't think of a better reason to swim slowly!
+
+{{pool:22:6}}
+
+## July: Bali
+
+July is dry, breezy and as cool as Bali gets, which is not very. Amankila sits on the quieter east side, and its three pools step down the hillside like rice terraces toward the Lombok Strait. The top tier is the one for the view, and the bottom one is the one for lingering.
+
+{{pool:3:7}}
+
+## August: Kruger, South Africa
+
+While the Mediterranean is elbow to elbow, Kruger is in its dry winter, when the thin bush makes wildlife far easier to see. Singita Sweni hides along the river with private infinity pools facing the water. It's cool at dawn and lovely by lunch.
+
+{{pool:64:8}}
+
+## September: Lake Como
+
+Ask us for one month in Europe and we'll say September. The crowds thin, the light goes gold, and Il Sereno puts Patricia Urquiola's green loungers right beside a heated pool on the lake. There's a boat waiting too, if you can bring yourself to get up.
+
+{{pool:75:9}}
+
+## October: Athens
+
+Athens stays warm long after the islands start packing up. The rooftop pool at The Dolli looks straight across at the Parthenon, close enough that you'll lose your place in your book. The summer heat has broken, so you can actually walk up the hill as well.
+
+{{pool:59:10}}
+
+## November: Udaipur, India
+
+The monsoon has filled the lakes and the air has cleared. The Oberoi Udaivilas spreads its courtyards and its 88-foot pool along the shore of Lake Pichola, across from the City Palace. Late afternoon is the time to be in the water.
+
+{{pool:8:11}}
+
+## December: Turks and Caicos
+
+Hurricane season is over, the dry season is starting, and the northwest coast of Providenciales is about as empty as the Caribbean gets. Amanyara's long dark pool lines up exactly with the horizon, with a timber pergola at the far end that looks like it's floating. End the year there.
+
+{{pool:128:12}}
+
+## When to book
+
+Small places fill first. Safari lodges and Lake Como are worth sorting out six months or more ahead, and Rio around Carnival goes early. The Maldives, Bali and the big city hotels leave more room to be spontaneous.
+
+Still can't choose? [Tell us who's coming and what you want to look at](/find), and we'll narrow it down to three.
+`
+  },
+  {
     slug: "black-friday-hotel-deals-2026",
-    timelyUntil: "2026-12-08",
     timelyNote: "Most of these Black Friday sales have ended, and each card says which. The pools haven't gone anywhere: every hotel below still links to current rates.",
     title: "Black Friday Hotel Deals 2026: The Best Sales at Resorts With Amazing Pools",
     seoTitle: "Black Friday Hotel Deals 2026: Best Resort Sales With Amazing Pools",
@@ -194,6 +296,7 @@ Half of this list runs on a summer season, and the best rooms at a hotel everyon
     category: "Guide",
     readTime: "8 min read",
     image: "/images/pools/pool-alila-villas-uluwatu-main.jpg",
+    timelyUntil: "2026-12-02",
     publishedAt: "2026-11-23",
     updatedAt: "2026-11-24",
     featured: false,
@@ -298,13 +401,13 @@ We'll keep this page updated through Travel Tuesday as sales open and close. For
   },
   {
     slug: "art-basel-miami-beach-2026-hotel-pools",
-    timelyUntil: "2026-12-06",
     timelyNote: "Art Basel Miami Beach 2026 has closed. These pools are just as good for the rest of Miami's swimming season, which runs through April.",
     title: "Art Basel Miami Beach 2026: Where to Swim Between the Booths",
     excerpt: "Art Basel Miami Beach runs December 4 to 6, 2026. After a day on the convention center carpet, these are the three hotel pools we would book that week, all a short walk or ride from the fair.",
     category: "City",
     readTime: "5 min read",
     image: "/images/pools/pool-faena-miami-beach.jpg",
+    timelyUntil: "2026-12-06",
     publishedAt: "2026-11-08",
     featured: false,
     bookingAdults: 2,
@@ -1655,7 +1758,7 @@ Bali has been a byword for luxury travel for three decades now, and the hotel po
     excerpt: "The Maldives invented the overwater bungalow. But its hotel pools (infinity edges merging with lagoon, rooftop decks above the reef) deserve equal attention.",
     category: "Destination",
     readTime: "8 min read",
-    image: "/images/pools/pool-huvafen-fushi.jpg",
+    image: "/images/pools/pool-huvafen-fushi-salt-pool.jpg",
     publishedAt: "2026-06-01",
     featured: false,
     author: {
@@ -2090,9 +2193,9 @@ The lodge's design draws from the circular forms of traditional Owambo architect
 
 **[Ranked #116 on Pool Atlas](/pools/bisate-lodge-116)**
 
-This is the most extraordinary pool in Africa from a pure context standpoint. Bisate Lodge sits on the rim of an eroded volcanic cone in Rwanda's Volcanoes National Park, surrounded by Afro-alpine vegetation that looks more like the Andes than the Africa of postcards. Six volcanoes are visible from the pool on a clear day, including the Virunga massif, home to approximately half the world's remaining mountain gorillas.
+Bisate Lodge sits among old volcanic cones beside Rwanda's Volcanoes National Park, where guests set out in the morning to spend an hour with mountain gorillas. What waits when they get back is new: the Sanctuary, a wellness building shaped like a cocoon and built almost entirely from Rwandan materials.
 
-The pool itself is small, heated, and positioned at the crater rim. Guests typically spend their mornings at 5am trekking into the forest to observe gorillas at close quarters, and their afternoons here, floating in heated water at 2,600 meters elevation with volcanoes on every horizon.
+Its pool is indoors, heated, and lined in dark stone and brick, with a tall arched window full of rainforest at the far end. There's a sauna, a steam room and an ice bath next door. Your legs will thank you!
 
 It's one of the most unusual pool experiences on earth, and it's in Rwanda: a country most travelers don't think of when planning a pool holiday.
 
@@ -2229,7 +2332,7 @@ The infinity pool is at the cliff edge, positioned so the water line vanishes in
 
 **[Ranked #103 on Pool Atlas](/pools/hard-rock-hotel-tenerife-103)**
 
-The Canary Islands belong to Spain but sit off the coast of Morocco: geographically Africa, climatically perfect year-round. The Hard Rock Tenerife is adjacent to Siam Park, consistently voted the world's best water park, and its own pool complex is an entertainment destination in its own right: the Tower of Power waterslide, multiple pools, live music, and the energetic atmosphere of a resort built for maximum enjoyment.
+The Canary Islands belong to Spain but sit off the coast of Morocco: geographically Africa, climatically perfect year-round. The Hard Rock Tenerife has three pools with three personalities: the Lagoon on the seafront, home of the summer pool parties; Splash, for families, with a slide; and Eden, which is adults only. Siam Park, the island's famous water park, is a drive down the coast.
 
 This is not the quiet, contemplative pool experience of the other entries. It's the opposite: total commitment to fun. For families, or anyone who finds the reverent hush of a luxury infinity pool slightly exhausting, it's the best pool option in Spain.
 
@@ -2322,7 +2425,7 @@ The appeal is immediate. Natural stone reads as expensive and particular in a wa
 
 [Borgo Pignano in Tuscany](/pools/borgo-pignano-83) demonstrates this principle at its most poetic: their infinity pool is carved directly from an ancient limestone quarry, making the material not a design choice but an archaeological discovery. The pool and its surroundings are made of the same stone, because they literally are.
 
-In Portugal, [Albatroz Beach & Yacht Club](/pools/albatroz-beach-yacht-club-98) takes the logic further still: their pool isn't a constructed thing at all, but a natural formation in volcanic rock continuously filled by the Atlantic Ocean. The material is geology. The color is the sea.
+In Portugal, [Albatroz Beach & Yacht Club](/pools/albatroz-beach-yacht-club-98) takes the logic further still: two of its pools sit at sea level against a cliff of black lava rock, filled with seawater from the Atlantic just over the wall. The backdrop is geology. The color is the sea.
 
 ### Expanded Metal and Industrial Influences
 
@@ -2352,7 +2455,7 @@ The following Pool Atlas rankings exemplify these trends at their highest expres
 
 **[Amanruya](/pools/amanruya-53) (#53)**: On Bodrum's Göltürkbükü coast, the pools use dark stone finishes against bone-white architecture to create contrast that makes both elements more dramatic.
 
-**[Albatroz Beach & Yacht Club](/pools/albatroz-beach-yacht-club-98) (#98)**: The volcanic rock pool in Madeira is perhaps the purest expression of the trend: material, geography, and water merged into something that couldn't exist anywhere else.
+**[Albatroz Beach & Yacht Club](/pools/albatroz-beach-yacht-club-98) (#98)**: White walls, black lava cliff, seawater straight from the Atlantic. The setting does the designing here, and it couldn't exist anywhere else.
 
 ## What Comes Next
 
@@ -2888,13 +2991,13 @@ If you want one great pool and a city around it, go to Halekulani. If you want w
   },
   {
     slug: "thanksgiving-pool-trips-2026",
-    timelyUntil: "2026-11-29",
     timelyNote: "Thanksgiving 2026 has passed. All three escapes work just as well for a long winter weekend.",
     title: "A Thanksgiving Pool Trip: Three Warm Escapes You Can Still Book",
     excerpt: "Thanksgiving falls on November 26 this year. If you'd rather spend the long weekend in warm water than in a traffic jam, here are three short-haul pool trips that still work, and how to time the flights.",
     category: "Guide",
     readTime: "7 min read",
     image: "/images/pools/pool-one-only-palmilla-los-cabos.jpg",
+    timelyUntil: "2026-11-29",
     publishedAt: "2026-10-26",
     featured: false,
     bookingDates: { checkin: "2026-11-26", checkout: "2026-11-29", label: "Thanksgiving weekend" },
@@ -2966,13 +3069,13 @@ More places to swim this winter: our guides to [Hawaii](/destinations/hawaii), [
   },
   {
     slug: "christmas-new-years-at-the-pool",
-    timelyUntil: "2027-01-02",
     timelyNote: "The 2026 holidays are over. Keep this one for next year: the earlier you book these two weeks, the better the room.",
     title: "Christmas and New Year's at the Pool: How to Book the Hardest Two Weeks of the Year",
     excerpt: "The stretch from Christmas to New Year's is the most requested fortnight at almost every great resort. Here's how to get in: minimum stays, gala dinners, the split-stay trick, and where to go for summer in December.",
     category: "Guide",
     readTime: "8 min read",
     image: "/images/pools/pool-amanyara-turks-caicos.jpg",
+    timelyUntil: "2027-01-02",
     publishedAt: "2026-10-26",
     featured: false,
     bookingDates: { checkin: "2026-12-29", checkout: "2027-01-02", label: "New Year's" },
@@ -3038,13 +3141,13 @@ More places to swim this winter: our guides to [Hawaii](/destinations/hawaii), [
   },
   {
     slug: "winter-break-family-pools",
-    timelyUntil: "2027-01-04",
     timelyNote: "Winter break 2026 is over. Spring break books up next, and most of these pools work for it too.",
     title: "Winter Break Pools Your Kids Will Never Want to Leave",
     excerpt: "Eagle rays in a lava-rock aquarium, a 2,000-foot water canyon, a pool the size of seven Olympic pools. Five family pools worth the flight over the school holidays.",
     category: "Family",
     readTime: "7 min read",
     image: "/images/pools/pool-grand-wailea-maui.jpg",
+    timelyUntil: "2027-01-03",
     publishedAt: "2026-10-26",
     featured: false,
     bookingDates: { checkin: "2026-12-26", checkout: "2027-01-02", label: "winter break" },

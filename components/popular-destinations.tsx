@@ -26,15 +26,15 @@ export function PopularDestinations() {
                 key={d.slug}
                 href={`/destinations/${d.slug}`}
                 className={`group relative block rounded-2xl overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                  big ? "col-span-2 md:row-span-2" : index === ordered.length - 1 ? "col-span-2 md:col-span-1" : ""
+                  big ? "col-span-2 md:row-span-2" : index === ordered.length - 1 ? "col-span-2 md:col-span-3" : ""
                 }`}
               >
-                <div className={`relative ${big ? "aspect-[4/3] md:aspect-auto md:h-full" : index === ordered.length - 1 ? "aspect-[2/1] md:aspect-[4/3]" : "aspect-[4/3]"}`}>
+                <div className={`relative ${big ? "aspect-[4/3] md:aspect-auto md:h-full" : index === ordered.length - 1 ? "aspect-[2/1] md:aspect-[3.2/1]" : "aspect-[4/3]"}`}>
                   <Image
                     src={coverImage(d)}
                     alt={`A hotel pool in ${d.name}`}
                     fill
-                    sizes={big ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 33vw, 50vw"}
+                    sizes={big || index === ordered.length - 1 ? "(min-width: 768px) 90vw, 100vw" : "(min-width: 768px) 33vw, 50vw"}
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />

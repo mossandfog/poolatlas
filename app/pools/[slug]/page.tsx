@@ -3,11 +3,12 @@ import Image from "next/image"
 import Link from "next/link"
 import type { Metadata } from "next"
 import {
-  MapPin, Star, Award, Users, Baby, ExternalLink,
-  ArrowLeft, CheckCircle2, Waves, ChevronRight, CalendarCheck, CalendarDays, Moon
+  MapPin, Star, Award, ExternalLink,
+  ArrowLeft, ArrowRight, ChevronRight, CalendarCheck, Moon
 } from "lucide-react"
 import { bestTimeLabel, isInSeason, isClosed, closureFor, reopeningStay, monthName } from "@/lib/seasons"
 import { pools } from "@/lib/pool-data"
+import { similarPools } from "@/lib/pool-tags"
 import { destinations } from "@/lib/destinations"
 import { EditedBy } from "@/components/edited-by"
 import { getStaysMapSrc, BOOKING_REL } from "@/lib/affiliate"
@@ -20,11 +21,14 @@ import { GettingThere } from "@/components/getting-there"
 import { windowSeatGuidesForPool } from "@/lib/window-seat"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { NewsletterInline } from "@/components/newsletter-inline"
 import { PoolDreamListButton } from "@/components/pool-dream-list-button"
+import { PoolCard } from "@/components/pool-card"
 import { PoolShareButton } from "@/components/pool-share-button"
+import { Splash } from "@/components/splash"
+import { DiamondButton } from "@/components/diamond-button"
+import { SunNow } from "@/components/sun-now"
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -58,9 +62,8 @@ export default async function PoolPage({ params }: Props) {
   const pool = pools.find((p) => p.slug === slug)
   if (!pool) notFound()
 
-  const nearbyPools = pools
-    .filter((p) => p.region === pool.region && p.id !== pool.id)
-    .slice(0, 3)
+  const similar = similarPools(pool, pools)
+  const [above, below] = [pools.find((p) => p.rank === pool.rank - 1), pools.find((p) => p.rank === pool.rank + 1)]
 
   const bestTime = bestTimeLabel(pool)
   const inSeason = isInSeason(pool)
@@ -125,8 +128,8 @@ export default async function PoolPage({ params }: Props) {
       <Header />
 
       <main className="min-h-screen bg-background pt-16">
-        {/* Hero */}
-        <div className="relative h-[55vh] min-h-[400px] w-full overflow-hidden">
+        {/* Cover: the photo, clean, with the name on it. "Make a splash" clears even the name. */}
+        <div className="group/cover relative h-[74svh] min-h-[460px] max-h-[860px] w-full overflow-hidden bg-muted">
           <Image
             data-pool-cover
             src={pool.image}
@@ -136,103 +139,58 @@ export default async function PoolPage({ params }: Props) {
             className="object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
+          {pool.photoPending ? null : <Splash />}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 via-40% to-transparent to-65% transition-opacity duration-700 group-data-[splash]/cover:opacity-0" />
 
-          {/* Back link */}
-          <div className="absolute top-6 left-4 sm:left-8">
-            <Link
-              href="/#rankings"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-background/80 backdrop-blur-sm rounded-full text-sm font-medium text-foreground hover:bg-background transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to Rankings
+          <div className="absolute inset-x-4 top-4 flex items-start justify-between sm:inset-x-8 sm:top-6">
+            <Link href="/#rankings" aria-label="Back to the rankings" className="inline-flex h-11 items-center gap-2 rounded-full bg-background/90 px-4 text-sm font-semibold text-foreground transition-colors hover:bg-background max-sm:w-11 max-sm:justify-center max-sm:px-0">
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <span className="max-sm:hidden">Rankings</span>
             </Link>
+            <DiamondButton poolId={pool.id} className="h-11 w-11" />
           </div>
 
-          {/* Rank badge */}
-          <div className="absolute top-6 right-4 sm:right-8">
-            <div className="w-14 h-14 rounded-full bg-primary flex items-center justify-center shadow-lg">
-              <span className="text-primary-foreground font-bold text-xl">#{pool.rank}</span>
-            </div>
-          </div>
-
-          {/* Title overlay */}
-          <div className="absolute bottom-0 left-0 right-0 px-4 sm:px-8 pb-8">
-            <div className="max-w-5xl mx-auto">
-              {pool.awards && pool.awards.length > 0 && (
-                <div className="inline-flex items-center gap-1.5 bg-accent text-accent-foreground rounded-full px-3 py-1.5 text-sm font-semibold mb-3 shadow">
-                  <Award className="w-4 h-4" />
-                  {pool.awards[0]}
-                </div>
-              )}
-              <h1 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-1">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 pb-7 text-white transition-opacity duration-700 group-data-[splash]/cover:opacity-0 sm:pb-10">
+            <div className="mx-auto max-w-6xl px-4 sm:px-8">
+              <p className="font-semibold">No. {pool.rank} in the world</p>
+              <h1 className="mt-3 max-w-[16ch] font-[family-name:var(--font-display)] text-[2.75rem] font-bold leading-[1] tracking-[-0.03em] text-balance sm:text-6xl lg:text-7xl">
                 {pool.name}
               </h1>
-              <p className="text-lg text-primary font-semibold">{pool.hotel}</p>
+              <p className="mt-3 text-lg text-white/90 sm:text-xl">{pool.hotel}, {pool.location}{pool.location.includes(pool.country) ? "" : `, ${pool.country}`}</p>
             </div>
           </div>
         </div>
 
-        {/* Hotel claim banner */}
-        <div className="max-w-5xl mx-auto px-4 sm:px-8 pt-8">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 sm:p-5 bg-primary/5 border border-primary/20 rounded-2xl">
-            <div className="w-9 h-9 rounded-xl bg-primary/15 flex items-center justify-center shrink-0">
-              <Award className="w-5 h-5 text-primary" />
+        {/* Four facts, once */}
+        <div className="border-b border-border bg-card">
+          <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-5 px-4 py-6 sm:px-8 lg:grid-cols-[auto_auto_auto_auto] lg:justify-between">
+            <div>
+              <dt className="text-sm text-muted-foreground">Our score</dt>
+              <dd className="mt-1 font-semibold text-foreground"><Link href="/about#how-we-rank" className="inline-flex items-center gap-1.5 underline-offset-4 hover:underline"><Star className="h-4 w-4 fill-accent text-accent" aria-hidden="true" />{pool.rating.toFixed(1)} out of 10</Link></dd>
             </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-foreground">Are you the {pool.hotel.replace(/^the\s+/i, "")} team?</p>
-              <p className="text-xs text-muted-foreground mt-0.5">Claim your official Pool Atlas badge and embed it on your website or press kit.</p>
+            {bestTime ? (
+              <div>
+                <dt className="text-sm text-muted-foreground">Best months</dt>
+                <dd className="mt-1 font-semibold text-foreground">{bestTime}{inSeason ? <span className="block text-sm text-chart-3 sm:ml-2 sm:inline">In season now</span> : null}</dd>
+              </div>
+            ) : null}
+            <div>
+              <dt className="text-sm text-muted-foreground">Kids</dt>
+              <dd className="mt-1 font-semibold text-foreground">{pool.kids === "yes" ? "Welcome" : pool.kids === "adults" ? "Adults preferred" : "Ask the hotel"}</dd>
             </div>
-            <Link href={`/for-hotels/${pool.slug}`} className="shrink-0 w-full sm:w-auto">
-              <Button variant="outline" size="sm" className="rounded-full gap-2 w-full sm:w-auto border-primary/30 text-primary hover:bg-primary/10">
-                Claim your badge
-                <ChevronRight className="w-3.5 h-3.5" />
-              </Button>
-            </Link>
-          </div>
+            <div>
+              <dt className="text-sm text-muted-foreground">Right now</dt>
+              <dd className="mt-1 font-semibold text-foreground"><SunNow poolId={pool.id} /></dd>
+            </div>
+          </dl>
         </div>
 
         {/* Main content */}
-        <div className="max-w-5xl mx-auto px-4 sm:px-8 py-12">
-          <div className="grid lg:grid-cols-3 gap-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 py-12 md:py-16">
+          <div className="grid lg:grid-cols-[minmax(0,1fr)_20rem] gap-10 lg:gap-16">
 
             {/* Left: editorial content */}
-            <div className="lg:col-span-2 space-y-10 min-w-0">
-
-              {/* Location + quick stats */}
-              <div className="flex flex-wrap items-center gap-4 pb-6 border-b border-border">
-                <div className="flex items-center gap-1.5 text-muted-foreground">
-                  <MapPin className="w-4 h-4 text-primary" />
-                  <span>{pool.location}, {pool.country}</span>
-                  <span className="mx-1 text-border">·</span>
-                  <span className="px-2 py-0.5 bg-secondary rounded-full text-xs font-medium">{pool.region}</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <Star className="w-4 h-4 fill-accent text-accent" />
-                  <span className="font-bold text-foreground">{pool.rating}</span>
-                  <span className="text-muted-foreground text-sm">/ 10</span>
-                </div>
-                {pool.kidFriendly ? (
-                  <div className="flex items-center gap-1.5 text-sm font-medium text-chart-3">
-                    <Baby className="w-4 h-4" />
-                    Family friendly
-                  </div>
-                ) : (
-                  <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                    <Users className="w-4 h-4" />
-                    Adults preferred
-                  </div>
-                )}
-                {bestTime ? (
-                  <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                    <CalendarDays className="w-4 h-4" />
-                    <span>Best: {bestTime}</span>
-                    {inSeason ? (
-                      <span className="ml-1 rounded-full bg-chart-3/15 px-2 py-0.5 text-xs font-semibold text-chart-3">In season now</span>
-                    ) : null}
-                  </div>
-                ) : null}
-              </div>
+            <div className="space-y-12 min-w-0">
 
               {/* Closed for the season (phones and tablets; the sidebar shows it on desktop) */}
               {closure && reopenPhrase ? (
@@ -259,14 +217,25 @@ export default async function PoolPage({ params }: Props) {
                 </span>
               </a>}
 
-              {/* About */}
+              {/* The story, with what it's known for and who says so */}
               <div>
-                <h2 className="font-[family-name:var(--font-display)] text-xl font-bold text-foreground mb-4">
-                  About This Pool
-                </h2>
-                <p className="text-foreground/80 leading-relaxed text-base">
+                <h2 className="sr-only">About this pool</h2>
+                <p className="font-[family-name:var(--font-display)] text-2xl leading-[1.4] text-foreground text-pretty md:text-[1.7rem]">
                   {pool.description}
                 </p>
+                <dl className="mt-7 space-y-2.5 text-foreground">
+                  {pool.features.length ? <div className="sm:flex sm:gap-4"><dt className="w-28 shrink-0 text-muted-foreground">Known for</dt><dd>{pool.features.join(", ")}</dd></div> : null}
+                  {pool.awards?.length ? <div className="sm:flex sm:gap-4"><dt className="w-28 shrink-0 text-muted-foreground">Recognition</dt><dd>{pool.awards.join(", ")}</dd></div> : null}
+                  {pool.sources.length ? <div className="sm:flex sm:gap-4"><dt className="w-28 shrink-0 text-muted-foreground">Featured in</dt><dd>{pool.sources.join(", ")}</dd></div> : null}
+                </dl>
+                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+                  <Link href={`/explore?pool=${pool.id}#map`} className="inline-flex items-center gap-1.5 font-medium text-foreground hover:text-primary"><MapPin className="h-4 w-4 text-primary" aria-hidden="true" />See it on the map</Link>
+                  <PoolShareButton
+                    title={`${pool.name} at ${pool.hotel}, No. ${pool.rank} | Pool Atlas`}
+                    url={`https://poolatlas.io/pools/${pool.slug}`}
+                  />
+                  <EditedBy className="text-muted-foreground" />
+                </div>
               </div>
 
               {/* Pool Pass: the quickest yes, with dates already filled in */}
@@ -274,46 +243,6 @@ export default async function PoolPage({ params }: Props) {
 
               {/* When to swim: every month is a door to rooms for that month */}
               <SwimCalendar pool={pool} />
-
-              {/* Features */}
-              <div>
-                <h2 className="font-[family-name:var(--font-display)] text-xl font-bold text-foreground mb-4">
-                  Pool Features
-                </h2>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                  {pool.features.map((feature) => (
-                    <div
-                      key={feature}
-                      className="flex items-center gap-2 px-3 py-2.5 bg-primary/10 rounded-xl text-sm font-medium text-foreground"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                      {feature}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Awards */}
-              {pool.awards && pool.awards.length > 0 && (
-                <div>
-                  <h2 className="font-[family-name:var(--font-display)] text-xl font-bold text-foreground mb-4">
-                    Awards & Recognition
-                  </h2>
-                  <div className="space-y-2.5">
-                    {pool.awards.map((award) => (
-                      <div
-                        key={award}
-                        className="flex items-center gap-3 px-4 py-3 bg-accent/10 rounded-xl border border-accent/20"
-                      >
-                        <div className="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center shrink-0">
-                          <Award className="w-4 h-4 text-accent-foreground" />
-                        </div>
-                        <span className="text-sm font-medium text-foreground">{award}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
 
               {/* Getting there, from The Window Seat */}
               <GettingThere guides={windowSeatGuidesForPool(pool)} placement="pa_pool" />
@@ -327,92 +256,23 @@ export default async function PoolPage({ params }: Props) {
                   intro={`Book ${pool.hotel} itself, or compare other stays around ${pool.location} on the map. Handy when the dream pool is booked up, or a base nearby suits the trip better.`}
                 />
               )}
-
-              {/* Sources + Share */}
-              <div className="pt-2 flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">
-                    As featured in
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {pool.sources.map((source) => (
-                      <Badge key={source} variant="secondary" className="rounded-full text-xs px-3 py-1">
-                        {source}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-                <PoolShareButton
-                  title={`${pool.name} at ${pool.hotel}, Ranked #${pool.rank} | Pool Atlas`}
-                  url={`https://poolatlas.io/pools/${pool.slug}`}
-                />
-              </div>
             </div>
 
             {/* Right: sticky sidebar */}
             <div className="space-y-5">
-              <div className="sticky top-24 space-y-5">
-
-                {/* Rating card */}
-                <div className="bg-card rounded-2xl border border-border p-6 text-center shadow-sm">
-                  <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center mx-auto mb-4 shadow">
-                    <span className="text-primary-foreground font-bold text-2xl">#{pool.rank}</span>
-                  </div>
-                  <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Global Ranking</p>
-                  <div className="flex items-center justify-center gap-2 mb-1">
-                    <Star className="w-5 h-5 fill-accent text-accent" />
-                    <span className="text-3xl font-bold text-foreground">{pool.rating}</span>
-                    <span className="text-muted-foreground">/ 10</span>
-                  </div>
-                  <p className="text-sm text-muted-foreground">
-                    Pool Atlas editors&apos; score
-                  </p>
-                  <EditedBy className="block mt-1 text-xs text-muted-foreground" />
-                </div>
-
-                {/* Quick facts */}
-                <div className="bg-card rounded-2xl border border-border p-5 space-y-3">
-                  <h3 className="font-semibold text-foreground text-sm">Quick Facts</h3>
-                  <div className="space-y-2.5 text-sm">
-                    <div className="flex items-center justify-between">
-                      <span className="text-muted-foreground">Hotel</span>
-                      <span className="font-medium text-foreground text-right max-w-[160px]">{pool.hotel}</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-muted-foreground">Location</span>
-                      <span className="font-medium text-foreground">{pool.location}</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-muted-foreground">Country</span>
-                      <span className="font-medium text-foreground">{pool.country}</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-muted-foreground">Region</span>
-                      <span className="font-medium text-foreground">{pool.region}</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-muted-foreground">Family friendly</span>
-                      <span className="font-medium text-foreground">{pool.kidFriendly ? "Yes" : "Adults preferred"}</span>
-                    </div>
-                    {bestTime ? (
-                      <div className="flex items-start justify-between gap-4">
-                        <span className="text-muted-foreground shrink-0">Best time</span>
-                        <span className="font-medium text-foreground text-right">{bestTime}</span>
-                      </div>
-                    ) : null}
-                  </div>
-                </div>
+              <div className="sticky top-24 space-y-8">
 
                 {/* CTA: booking first (it can earn), the hotel's own site second */}
                 <div className="space-y-3">
+                  <p className="font-[family-name:var(--font-display)] text-2xl font-semibold leading-tight text-foreground max-lg:hidden">Swim here</p>
                   {closure && reopenPhrase ? (
-                    <p className="flex items-start gap-2 rounded-xl border border-border bg-secondary/60 p-3 text-xs leading-relaxed text-foreground">
+                    <p className="max-lg:hidden flex items-start gap-2 rounded-xl border border-border bg-secondary/60 p-3 text-sm leading-relaxed text-foreground">
                       <Moon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
                       <span><span className="font-semibold">{closure.label}.</span> {pool.hotel} {reopenPhrase}.</span>
                     </p>
                   ) : null}
                   {shutNoDate ? null : (
-                    <a href={bookingUrl} target="_blank" rel={BOOKING_REL} className="block">
+                    <a href={bookingUrl} target="_blank" rel={BOOKING_REL} className="block max-lg:hidden">
                       <Button className="w-full rounded-full gap-2" size="lg">
                         <CalendarCheck className="w-4 h-4" />
                         {reopenName ? `Book for ${reopenName}` : ctaLabel ?? <>Check dates &amp; rates</>}
@@ -426,13 +286,13 @@ export default async function PoolPage({ params }: Props) {
                     </Button>
                   </a>
                   <PoolDreamListButton poolId={pool.id} />
-                  <p className="text-[11px] leading-snug text-muted-foreground text-center px-2">
+                  <p className="text-xs leading-snug text-muted-foreground text-center px-2">
                     We may earn a commission when you book, at no cost to you.{coords ? <> <a href="#stay-nearby" className="underline underline-offset-2 hover:text-foreground">See stays nearby</a></> : null}
                   </p>
                 </div>
 
                 {/* Newsletter */}
-                <NewsletterInline />
+                <NewsletterInline compact />
 
                 {/* Back link */}
                 <Link
@@ -446,65 +306,50 @@ export default async function PoolPage({ params }: Props) {
             </div>
           </div>
 
-          {/* Nearby pools */}
-          {nearbyPools.length > 0 && (
-            <div className="mt-16 pt-12 border-t border-border">
-              <div className="flex items-center justify-between mb-8">
-                <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-primary/10 rounded-full mb-3">
-                    <Waves className="w-4 h-4 text-primary" />
-                    <span className="text-sm font-semibold text-primary">More from {pool.region}</span>
-                  </div>
-                  <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-foreground">
-                    You Might Also Love
-                  </h2>
-                </div>
-                <Link
-                  href="/#rankings"
-                  className="hidden sm:flex items-center gap-1 text-sm text-primary hover:text-primary/80 font-medium"
-                >
-                  See all rankings <ChevronRight className="w-4 h-4" />
-                </Link>
-              </div>
-
-              <div className="pa-surface grid sm:grid-cols-3 gap-5">
-                {nearbyPools.map((nearby) => (
-                  <Link key={nearby.id} href={`/pools/${nearby.slug}`}>
-                    <div className="group bg-card rounded-2xl border border-border hover:border-primary/50 hover:shadow-lg transition-all duration-300 overflow-hidden">
-                      <div data-pool-photo className="relative aspect-[4/3] overflow-hidden">
-                        <Image
-                          src={nearby.image}
-                          sizes="(min-width: 640px) 30vw, 100vw"
-                          alt={nearby.name}
-                          fill
-                          className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
-                        <div className="absolute top-3 left-3 w-9 h-9 rounded-full bg-primary flex items-center justify-center shadow">
-                          <span className="text-primary-foreground font-bold text-sm">#{nearby.rank}</span>
-                        </div>
-                        <div className="absolute bottom-3 left-3 right-3">
-                          <p className="font-semibold text-foreground text-sm truncate">{nearby.name}</p>
-                          <p className="text-xs text-muted-foreground truncate">{nearby.hotel}</p>
-                        </div>
-                      </div>
-                      <div className="p-3 flex items-center justify-between">
-                        <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                          <MapPin className="w-3 h-3" />
-                          {nearby.country}
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <Star className="w-3 h-3 fill-accent text-accent" />
-                          <span className="text-xs font-semibold">{nearby.rating}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
+          {/* Pools that feel like this one, then the neighbors in the rankings */}
+          <div className="mt-16 pt-12 border-t border-border">
+            <h2 className="font-[family-name:var(--font-display)] text-2xl md:text-3xl font-semibold tracking-[-0.02em] text-foreground">
+              If you like this pool
+            </h2>
+            <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 max-sm:[&>*:last-child]:hidden">
+              {similar.map((p) => (
+                <PoolCard key={p.id} pool={p} sizes="(min-width: 1024px) 320px, 45vw" />
+              ))}
             </div>
-          )}
+            <nav aria-label="Nearby in the rankings" className="mt-14 grid gap-3 sm:grid-cols-2 sm:gap-4">
+              {[above, below].map((p, i) => p ? (
+                <Link key={p.id} href={`/pools/${p.slug}`} data-pool-photo className="group relative block h-44 overflow-hidden rounded-2xl bg-muted sm:h-56">
+                  <Image src={p.image} alt="" fill sizes="(min-width: 640px) 560px, 100vw" className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]" />
+                  <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10" />
+                  <span className={`absolute inset-x-5 bottom-5 text-white ${i ? "sm:text-right" : ""}`}>
+                    <span className={`flex items-center gap-1.5 text-sm font-semibold ${i ? "sm:justify-end" : ""}`}>{i ? null : <ArrowLeft className="h-4 w-4" aria-hidden="true" />}No. {p.rank}{i ? <ArrowRight className="h-4 w-4" aria-hidden="true" /> : null}</span>
+                    <span className="mt-1 block font-[family-name:var(--font-display)] text-2xl font-semibold leading-tight text-balance">{p.hotel}</span>
+                  </span>
+                </Link>
+              ) : null)}
+            </nav>
+          </div>
         </div>
+
+        {/* For the hotel's own team. Last on the page: readers come first. */}
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 pb-16">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 sm:p-5 bg-primary/5 border border-primary/20 rounded-2xl">
+            <div className="w-9 h-9 rounded-xl bg-primary/15 flex items-center justify-center shrink-0">
+              <Award className="w-5 h-5 text-primary" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-semibold text-foreground">Are you the {pool.hotel.replace(/^the\s+/i, "")} team?</p>
+              <p className="text-xs text-muted-foreground mt-0.5">Claim your official Pool Atlas badge and embed it on your website or press kit.</p>
+            </div>
+            <Link href={`/for-hotels/${pool.slug}`} className="shrink-0 w-full sm:w-auto">
+              <Button variant="outline" size="sm" className="rounded-full gap-2 w-full sm:w-auto border-primary/30 text-primary hover:bg-primary/10">
+                Claim your badge
+                <ChevronRight className="w-3.5 h-3.5" />
+              </Button>
+            </Link>
+          </div>
+        </div>
+
       </main>
 
       <Footer />

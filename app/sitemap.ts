@@ -6,7 +6,7 @@ import { MetadataRoute } from "next"
 // Real change dates only. Google learns to ignore lastmod when every page says "today",
 // so pages get the date their content last changed, and pages with no date leave it out.
 // Bump these when you change pool listings or destination guides.
-const POOLS_UPDATED = "2026-12-20"
+const POOLS_UPDATED = "2026-12-25"
 const DESTINATIONS_UPDATED = "2026-11-22"
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -37,6 +37,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(POOLS_UPDATED),
       changeFrequency: "monthly" as const,
       priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/find`,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/play`,
+      changeFrequency: "daily" as const,
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/dive`,
+      changeFrequency: "daily" as const,
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/play/cup`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
     },
     {
       url: `${baseUrl}/honeymoon`,

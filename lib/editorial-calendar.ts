@@ -29,8 +29,8 @@ export const editorialCalendar: Record<number, MonthPlan> = {
   0: {
     featuredId: 18, // Rock House, Turks & Caicos
     featuredWhy: "Caribbean high season: dry air, calm water, and that limestone ledge at its brightest.",
-    pickIds: [34, 107, 76, 78, 110],
-    picksWhy: "Caribbean dry season, Uruguay's summer, and the Gulf at its most comfortable",
+    pickIds: [16, 34, 107, 76, 78],
+    picksWhy: "Rio's newly redone classic at the height of summer, Caribbean dry season, and the Gulf at its most comfortable",
   },
   1: {
     featuredId: 78, // Amanpuri, Phuket
@@ -237,7 +237,8 @@ export const bookingNow: Record<number, { label: string; href: string }[]> = {
 const SEASON_NOTES: { label: string; href: string; until?: string }[] = [
   { label: "Black Friday pool deals, checked and dated", href: "/blog/black-friday-hotel-deals-2026", until: "2026-12-08" },
   { label: "Holiday pool trips you can still book", href: "/blog/christmas-new-years-at-the-pool", until: "2026-12-31" },
-  { label: "New: honeymoon pools, picked for two", href: "/honeymoon" },
+  { label: "Where to swim in 2027, month by month", href: "/blog/where-to-swim-2027-month-by-month", until: "2027-02-28" },
+  { label: "Honeymoon pools, picked for two", href: "/honeymoon" },
 ]
 
 export function getSeasonNote(date: Date = new Date()): { label: string; href: string } | null {

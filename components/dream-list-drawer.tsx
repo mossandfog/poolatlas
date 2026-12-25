@@ -177,7 +177,7 @@ export function DreamListDrawer({ isOpen, onClose }: DreamListDrawerProps) {
                   {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                   {copied ? "Link Copied!" : "Copy Shareable Link"}
                 </Button>
-                {typeof navigator !== 'undefined' && navigator.share && (
+                {typeof navigator !== 'undefined' && typeof navigator.share === 'function' && (
                   <Button 
                     onClick={handleNativeShare} 
                     className="w-full rounded-full gap-2"

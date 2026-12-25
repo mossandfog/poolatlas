@@ -48,6 +48,15 @@ export type Placement =
   | "pool_pass"
   /** Blog deal cards (Black Friday and other sales) */
   | "blog_deal"
+  /** The world map's pool card, Find Your Pool matches, Compare two pools, the daily game's recap */
+  | "map_card"
+  /** The Pool Cup: the champion */
+  | "pool_cup"
+  /** Dive in, the full-screen feed */
+  | "dive"
+  | "find_match"
+  | "compare"
+  | "play_recap"
 
 const label = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "")
 

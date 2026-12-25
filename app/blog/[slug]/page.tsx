@@ -15,6 +15,7 @@ import { NewsletterInline } from "@/components/newsletter-inline"
 import { BookPoolsBox } from "@/components/book-pools-box"
 import { DealCard } from "@/components/deal-card"
 import { NewPoolCard } from "@/components/new-pool-card"
+import { PoolMonthCard } from "@/components/pool-month-card"
 import { BOOKING_REL } from "@/lib/affiliate"
 import { pools as allPools } from "@/lib/pool-data"
 import { swimmableNow } from "@/lib/seasons"
@@ -188,9 +189,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   const content = linkHotelMentions(post.content)
 
-  // Get related posts (prefer same category, excluding current)
-  const sameCategoryPosts = blogPosts.filter(p => p.slug !== slug && p.category === post.category)
-  const otherPosts = blogPosts.filter(p => p.slug !== slug && p.category !== post.category)
+  // Get related posts (prefer same category, excluding current, skipping dated posts whose moment has passed)
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date())
+  const current = blogPosts.filter(p => p.slug !== slug && (!p.timelyUntil || today <= p.timelyUntil))
+  const sameCategoryPosts = current.filter(p => p.category === post.category)
+  const otherPosts = current.filter(p => p.category !== post.category)
   const relatedPosts = [...sameCategoryPosts, ...otherPosts].slice(0, 2)
 
   const articleJsonLd = {
@@ -319,6 +322,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 const newPoolMatch = trimmed.match(/^\{\{newpool:([a-z0-9-]+)\}\}$/)
                 if (newPoolMatch) {
                   return <NewPoolCard key={index} id={newPoolMatch[1]} tag={post.slug} />
+                }
+                // A pool in a month: {{pool:16:1}}
+                const poolMatch = trimmed.match(/^\{\{pool:(\d+):(\d+)\}\}$/)
+                if (poolMatch) {
+                  return <PoolMonthCard key={index} id={Number(poolMatch[1])} month={Number(poolMatch[2])} />
                 }
                 if (trimmed.startsWith('## ')) {
                   const text = trimmed.slice(3)

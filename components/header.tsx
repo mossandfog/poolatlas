@@ -23,8 +23,14 @@ export function Header() {
   useEffect(() => {
     setIsMounted(true)
     const onSaved = () => setBob((n) => n + 1)
+    // The footer's "Submit a pool" opens the form that lives here
+    const onSubmit = () => setIsSubmitModalOpen(true)
     window.addEventListener("pa:saved", onSaved)
-    return () => window.removeEventListener("pa:saved", onSaved)
+    window.addEventListener("pa:submit-pool", onSubmit)
+    return () => {
+      window.removeEventListener("pa:saved", onSaved)
+      window.removeEventListener("pa:submit-pool", onSubmit)
+    }
   }, [])
 
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -44,7 +50,7 @@ export function Header() {
   }
 
   return (
-    <header className="site-header fixed top-0 left-0 right-0 z-50 bg-card shadow-md border-b border-border">
+    <header className="site-header fixed top-0 left-0 right-0 z-50 bg-card border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <a 
@@ -78,7 +84,7 @@ export function Header() {
             />
           </a>
 
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-7">
             <a 
               href="/#rankings" 
               onClick={(e) => scrollToSection(e, "top-100")}
@@ -86,21 +92,17 @@ export function Header() {
             >
               Rankings
             </a>
-            <a 
-              href="/explore" 
-              onClick={(e) => scrollToSection(e, "explore")}
-              className="text-sm text-foreground/80 hover:text-primary transition-colors font-semibold"
-            >
-              Explore
+            <a href="/explore" className="text-sm text-foreground/80 hover:text-primary transition-colors font-semibold whitespace-nowrap">
+              The Map
             </a>
-            <a href="/blog" className="text-sm text-foreground/80 hover:text-primary transition-colors font-semibold">
+            <a href="/find" className="text-sm text-foreground/80 hover:text-primary transition-colors font-semibold whitespace-nowrap">
+              Find Your Pool
+            </a>
+            <a href="/play" className="text-sm text-foreground/80 hover:text-primary transition-colors font-semibold whitespace-nowrap">
+              Daily Game
+            </a>
+            <a href="/blog" className="text-sm text-foreground/80 hover:text-primary transition-colors font-semibold whitespace-nowrap">
               The Deep End
-            </a>
-            <a href="/press" className="text-sm text-foreground/80 hover:text-primary transition-colors font-semibold">
-              Press
-            </a>
-            <a href="/for-hotels" className="text-sm text-foreground/80 hover:text-primary transition-colors font-semibold">
-              For Hotels
             </a>
             <ThemeToggle />
             <button
@@ -115,17 +117,13 @@ export function Header() {
                 </span>
               )}
             </button>
-            <Button 
-              size="sm" 
-              className="rounded-full shadow-sm"
-              onClick={() => setIsSubmitModalOpen(true)}
-            >
-              Submit a Pool
+            <Button asChild size="sm" className="rounded-full px-4 shadow-none">
+              <a href="/dive">Dive in</a>
             </Button>
           </nav>
 
           <button
-            className="md:hidden p-2"
+            className="lg:hidden p-2"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -134,7 +132,7 @@ export function Header() {
         </div>
 
         {isMenuOpen && (
-          <nav className="md:hidden py-4 border-t border-border bg-card">
+          <nav className="lg:hidden py-4 border-t border-border bg-card">
             <div className="flex flex-col gap-3">
               <a 
                 href="/#rankings" 
@@ -143,22 +141,18 @@ export function Header() {
               >
                 Rankings
               </a>
-              <a 
-                href="/explore" 
-                onClick={(e) => scrollToSection(e, "explore")}
-                className="text-base py-2 text-foreground hover:text-primary transition-colors font-semibold"
-              >
-                Explore
-              </a>
-              <a href="/blog" className="text-base py-2 text-foreground hover:text-primary transition-colors font-semibold">
-                The Deep End
-              </a>
-              <a href="/press" className="text-base py-2 text-foreground hover:text-primary transition-colors font-semibold">
-                Press
-              </a>
-              <a href="/for-hotels" className="text-base py-2 text-foreground hover:text-primary transition-colors font-semibold">
-                For Hotels
-              </a>
+            <a href="/explore" className="text-base py-2 text-foreground hover:text-primary transition-colors font-semibold">
+              The Map
+            </a>
+            <a href="/find" className="text-base py-2 text-foreground hover:text-primary transition-colors font-semibold">
+              Find Your Pool
+            </a>
+            <a href="/play" className="text-base py-2 text-foreground hover:text-primary transition-colors font-semibold">
+              Daily Game
+            </a>
+            <a href="/blog" className="text-base py-2 text-foreground hover:text-primary transition-colors font-semibold">
+              The Deep End
+            </a>
               <div className="flex items-center gap-3 pt-3 mt-2 border-t border-border">
                 <ThemeToggle />
                 <button
@@ -176,14 +170,8 @@ export function Header() {
                     </span>
                   )}
                 </button>
-                <Button 
-                  className="flex-1 rounded-full shadow-sm"
-                  onClick={() => {
-                    setIsMenuOpen(false)
-                    setIsSubmitModalOpen(true)
-                  }}
-                >
-                  Submit a Pool
+                <Button asChild className="flex-1 rounded-full shadow-none">
+                  <a href="/dive">Dive in</a>
                 </Button>
               </div>
             </div>
