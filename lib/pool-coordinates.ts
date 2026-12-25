@@ -104,7 +104,7 @@ export const poolCoordinates: Record<number, { lat: number; lng: number }> = {
   100: { lat: 13.83, lng: -61.05 }, // Boucan, St Lucia
   101: { lat: 25.13, lng: 55.117 }, // Atlantis The Palm, Dubai
   102: { lat: 28.459, lng: -81.46 }, // Cabana Bay, Orlando
-  103: { lat: 28.087, lng: -16.74 }, // Hard Rock Tenerife
+  103: { lat: 28.121, lng: -16.777 }, // Hard Rock Tenerife
   104: { lat: -8.71, lng: 115.168 }, // The Stones, Bali
   105: { lat: 40.628, lng: 14.486 }, // Le Sirenuse, Positano
   106: { lat: 23.07, lng: 57.66 }, // Alila Jabal Akhdar, Oman

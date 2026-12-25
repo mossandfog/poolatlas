@@ -48,6 +48,8 @@ export type Placement =
   | "blog_deal"
   /** The world map's pool card, Find Your Pool matches, Compare two pools, the daily game's recap */
   | "map_card"
+  /** The Pool Cup: the champion */
+  | "pool_cup"
   | "find_match"
   | "compare"
   | "play_recap"

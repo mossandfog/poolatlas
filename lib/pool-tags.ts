@@ -43,8 +43,8 @@ const RAW: Record<number, string> = {
   71: "c|aq", 72: "o|vrw", 73: "c|h", 74: "o|arL", 75: "l|ar", 76: "g|qaL", 77: "o|vr", 78: "o|qr", 79: "o|awL", 80: "o|vq",
   81: "o|vra", 82: "o|vrq", 83: "g|rqa", 84: "o|rq", 85: "o|r", 86: "dm|qw", 87: "ds|q", 88: "m|rwqa", 89: "c|hLa", 90: "c|pa",
   91: "o|r", 92: "o|wr", 93: "g|hqa", 94: "o|wq", 96: "o|hr", 97: "g|aw", 98: "o|q", 99: "o|hq", 100: "jm|r",
-  101: "o|fp", 102: "g|f", 103: "g|f", 104: "g|f", 105: "o|hr", 106: "md|qra", 107: "o|qr", 108: "o|ar", 110: "co|p",
-  111: "dm|var", 112: "c|ph", 113: "c|La", 114: "c|wa", 115: "c|wah", 116: "m|q", 117: "s|vrq", 118: "o|rwq", 119: "mg|qhr", 120: "om|qw",
+  101: "o|fp", 102: "g|f", 103: "o|fp", 104: "g|fp", 105: "o|hr", 106: "md|qra", 107: "o|qr", 108: "o|ar", 110: "co|p",
+  111: "dm|var", 112: "c|ph", 113: "c|La", 114: "c|wa", 115: "c|wah", 116: "m|qwL", 117: "s|vrq", 118: "o|rwq", 119: "mg|qhr", 120: "om|qw",
   121: "om|qrw", 122: "c|pa", 123: "c|Lqa", 124: "c|q", 125: "d|qra", 126: "o|hfq", 127: "o|f", 128: "o|qrLa", 129: "o|qr", 130: "o|rf",
   131: "om|qr", 132: "o|fp", 133: "o|f", 134: "o|fq", 135: "o|pa", 136: "o|qw", 137: "oc|p", 138: "o|hf", 139: "o|pfh", 140: "od|rq",
 }

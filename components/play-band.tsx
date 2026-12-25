@@ -3,6 +3,7 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { gameNumber, poolsForGame } from "@/lib/daily-game"
 import { WHO } from "@/lib/matchmaker"
+import { CupStrip } from "@/components/play/cup-strip"
 
 // Homepage: today's mystery pool, and the first question of Find Your Pool.
 // The two look nothing alike on purpose: one is a photo to guess, the other a question to answer.
@@ -41,6 +42,7 @@ export function PlayBand() {
             ))}
           </ul>
         </div>
+        <CupStrip className="lg:col-span-2" />
       </div>
     </section>
   )

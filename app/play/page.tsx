@@ -4,6 +4,7 @@ import { Footer } from "@/components/footer"
 import { Newsletter } from "@/components/newsletter"
 import { CookieConsent } from "@/components/cookie-consent"
 import { Game } from "@/components/play/game"
+import { CupStrip } from "@/components/play/cup-strip"
 
 const title = "Where's This Pool? A Daily Travel Guessing Game | Pool Atlas"
 const description = "Five beautiful hotel pools a day. Look at the photo, drop a pin on the world map, and see how close you got. Free, and new every midnight."
@@ -25,6 +26,7 @@ export default function PlayPage() {
           <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold leading-[1.02] tracking-[-0.035em] text-foreground md:text-5xl">Where&apos;s this pool?</h1>
           <p className="mt-2 mb-6 max-w-2xl text-muted-foreground md:text-lg">Five hotel pools a day. Drop a pin where you think each one is.</p>
           <Game />
+          <CupStrip className="mt-14" />
         </div>
         <Newsletter />
       </div>

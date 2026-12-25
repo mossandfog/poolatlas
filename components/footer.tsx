@@ -64,6 +64,7 @@ export function Footer() {
               <li><a href="/explore#map" className="hover:text-primary transition-colors py-1 inline-block">World map</a></li>
               <li><a href="/find" className="hover:text-primary transition-colors py-1 inline-block">Find your pool</a></li>
               <li><a href="/play" className="hover:text-primary transition-colors py-1 inline-block">Where&apos;s this pool?</a></li>
+              <li><a href="/play/cup" className="hover:text-primary transition-colors py-1 inline-block">The Pool Cup</a></li>
               <li><a href="/honeymoon" className="hover:text-primary transition-colors py-1 inline-block">Honeymoon pools</a></li>
               <li><a href="/explore#compare" className="hover:text-primary transition-colors py-1 inline-block">Compare pools</a></li>
             </ul>

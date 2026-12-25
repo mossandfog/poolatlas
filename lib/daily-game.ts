@@ -8,9 +8,17 @@ export const MAX_SCORE = ROUNDS * 1000
 /** Game No. 1 */
 const LAUNCH = Date.UTC(2026, 11, 23)
 
-// Photos that give no fair clue (close-ups, people, interiors that could be anywhere) sit out
-const SIT_OUT = new Set([21, 25, 97, 98, 102, 103, 104, 112, 113, 114, 115, 117])
-const playable = pools.filter((p) => !p.photoPending && !SIT_OUT.has(p.id) && poolCoordinates[p.id])
+// Photos that give no fair clue (close-ups, people, interiors that could be anywhere) sit out.
+// The day's five come from shuffling everything that's left, so changing the list reshuffles every
+// game. To change it, add a line that starts a few days after you publish: games already played, or
+// open on someone's phone, keep their pools. The last line that has started is the one in use.
+const SIT_OUT: { from: number; ids: number[] }[] = [
+  { from: 1, ids: [21, 25, 44, 50, 85, 91, 97, 98, 102, 103, 104, 112, 113, 114, 115, 116, 117] },
+  // Dec 29, 2026: seven pools with new photos join
+  { from: 7, ids: [21, 25, 44, 85, 97, 113, 114, 115, 116, 117] },
+]
+const eraFor = (n: number) => SIT_OUT.reduce((a, b) => (n >= b.from ? b : a))
+const playable = (ids: number[]) => pools.filter((p) => !p.photoPending && !ids.includes(p.id) && poolCoordinates[p.id])
 
 function rng(seed: number) {
   return () => {
@@ -51,14 +59,17 @@ export function gameNumber(date = new Date()): number {
 }
 
 export function poolsForGame(n: number): Pool[] {
-  const perCycle = Math.floor(playable.length / ROUNDS)
-  const cycle = Math.floor((n - 1) / perCycle)
+  const era = eraFor(n)
+  const list = playable(era.ids)
+  const day = n - era.from
+  const perCycle = Math.floor(list.length / ROUNDS)
+  const cycle = Math.floor(day / perCycle)
   // Best-known pool first, so every game opens with a fair one
-  return deal(shuffle(playable, rng(9301 + cycle * 7919)))[(n - 1) % perCycle].sort((a, b) => a.rank - b.rank)
+  return deal(shuffle(list, rng(9301 + (era.from - 1) * 131 + cycle * 7919)))[day % perCycle].sort((a, b) => a.rank - b.rank)
 }
 
 export function practicePools(): Pool[] {
-  return deal(shuffle(playable, Math.random))[0]
+  return deal(shuffle(playable(SIT_OUT[SIT_OUT.length - 1].ids), Math.random))[0]
 }
 
 export function distanceKm(pool: Pick<Pool, "id">, at: { lat: number; lng: number }) {

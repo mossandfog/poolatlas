@@ -215,6 +215,14 @@ html[data-pool-nav] .site-header { view-transition-name: site-header; }
   100% { transform: translateY(0) scale(1); }
 }
 
+/* The Pool Cup: the winner takes the light, the loser goes under. */
+.pa-duel { transition: transform 600ms cubic-bezier(.4,0,.2,1), opacity 600ms ease-in; animation: pa-duel-in 420ms cubic-bezier(.2,.7,.3,1) backwards; }
+.pa-duel::after { content: ""; position: absolute; inset: 0; background: oklch(0.42 0.085 220); opacity: 0; transition: opacity 450ms ease-in; }
+.pa-duel[data-duel="won"] { transform: scale(1.015); z-index: 1; box-shadow: 0 0 0 4px var(--accent); }
+.pa-duel[data-duel="sunk"] { transform: translateY(9%) scale(.95); opacity: 0; }
+.pa-duel[data-duel="sunk"]::after { opacity: .85; }
+@keyframes pa-duel-in { from { opacity: 0; transform: translateY(10px); } }
+
 /* 3. Rows and cards rise into place as they scroll into view.
    Pure CSS scroll timelines: no JavaScript, and browsers without
    support simply show everything as normal. */
@@ -234,6 +242,7 @@ html[data-pool-nav] .site-header { view-transition-name: site-header; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .pa-ripple[data-saved="true"]::after, .pa-ripple[data-saved="true"] svg, .pa-pop, .pa-bob { animation: none; }
   .pa-surface > * { animation: none !important; }
+  .pa-duel { animation: none; transition: none; }
 }
 
 /* Collapse ad slots AdSense leaves unfilled, so they never leave an empty box */

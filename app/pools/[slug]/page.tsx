@@ -27,6 +27,7 @@ import { NewsletterInline } from "@/components/newsletter-inline"
 import { PoolDreamListButton } from "@/components/pool-dream-list-button"
 import { PoolCard } from "@/components/pool-card"
 import { PoolShareButton } from "@/components/pool-share-button"
+import { Splash } from "@/components/splash"
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -127,7 +128,7 @@ export default async function PoolPage({ params }: Props) {
 
       <main className="min-h-screen bg-background pt-16">
         {/* Hero */}
-        <div className="relative h-[55vh] min-h-[400px] w-full overflow-hidden">
+        <div className="group/cover relative h-[55vh] min-h-[400px] w-full overflow-hidden">
           <Image
             data-pool-cover
             src={pool.image}
@@ -137,7 +138,8 @@ export default async function PoolPage({ params }: Props) {
             className="object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
+          {pool.photoPending ? null : <Splash />}
+          <div className="pointer-events-none absolute inset-0 transition-opacity duration-700 group-data-[splash]/cover:opacity-0 bg-gradient-to-t from-background via-background/65 via-35% to-transparent to-75%" />
 
           {/* Back link */}
           <div className="absolute top-6 left-4 sm:left-8">
@@ -158,7 +160,7 @@ export default async function PoolPage({ params }: Props) {
           </div>
 
           {/* Title overlay */}
-          <div className="absolute bottom-0 left-0 right-0 px-4 sm:px-8 pb-8">
+          <div className="pointer-events-none absolute bottom-0 left-0 right-0 px-4 sm:px-8 pb-8 transition-opacity duration-700 group-data-[splash]/cover:opacity-0">
             <div className="max-w-5xl mx-auto">
               {pool.awards && pool.awards.length > 0 && (
                 <div className="inline-flex items-center gap-1.5 bg-accent text-accent-foreground rounded-full px-3 py-1.5 text-sm font-semibold mb-3 shadow">

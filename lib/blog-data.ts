@@ -71,7 +71,7 @@ If your dates are fixed, skip to your month. If they aren't, [press play on our 
 
 ## January: Rio de Janeiro
 
-Brazil is in full summer, and its most famous pool has news. Copacabana Palace, A Belmond Hotel reopened its Pool Wing in late 2026 after 19 months of work, and the pool area was redrawn along with it, with a new Copa Bar. It's all still wrapped around a 1923 palace with the beach across the street. One date to know: Carnival runs February 5 to 9 this year, which is early, so go in January for the heat without the crush.
+Brazil is in full summer, and its most famous pool has news. Copacabana Palace, A Belmond Hotel reopened its Pool Wing in late 2026 after 19 months of work, and the pool area was redrawn along with it, with a curving blue mosaic across the floor of the pool and a new bar beside it. It's all still wrapped around a 1923 palace with the beach across the street. One date to know: Carnival runs February 5 to 9 this year, which is early, so go in January for the heat without the crush.
 
 {{pool:16:1}}
 
@@ -2067,9 +2067,9 @@ The lodge's design draws from the circular forms of traditional Owambo architect
 
 **[Ranked #116 on Pool Atlas](/pools/bisate-lodge-116)**
 
-This is the most extraordinary pool in Africa from a pure context standpoint. Bisate Lodge sits on the rim of an eroded volcanic cone in Rwanda's Volcanoes National Park, surrounded by Afro-alpine vegetation that looks more like the Andes than the Africa of postcards. Six volcanoes are visible from the pool on a clear day, including the Virunga massif, home to approximately half the world's remaining mountain gorillas.
+Bisate Lodge sits among old volcanic cones beside Rwanda's Volcanoes National Park, where guests set out in the morning to spend an hour with mountain gorillas. What waits when they get back is new: the Sanctuary, a wellness building shaped like a cocoon and built almost entirely from Rwandan materials.
 
-The pool itself is small, heated, and positioned at the crater rim. Guests typically spend their mornings at 5am trekking into the forest to observe gorillas at close quarters, and their afternoons here, floating in heated water at 2,600 meters elevation with volcanoes on every horizon.
+Its pool is indoors, heated, and lined in dark stone and brick, with a tall arched window full of rainforest at the far end. There's a sauna, a steam room and an ice bath next door. Your legs will thank you!
 
 It's one of the most unusual pool experiences on earth, and it's in Rwanda: a country most travelers don't think of when planning a pool holiday.
 
@@ -2206,7 +2206,7 @@ The infinity pool is at the cliff edge, positioned so the water line vanishes in
 
 **[Ranked #103 on Pool Atlas](/pools/hard-rock-hotel-tenerife-103)**
 
-The Canary Islands belong to Spain but sit off the coast of Morocco: geographically Africa, climatically perfect year-round. The Hard Rock Tenerife is adjacent to Siam Park, consistently voted the world's best water park, and its own pool complex is an entertainment destination in its own right: the Tower of Power waterslide, multiple pools, live music, and the energetic atmosphere of a resort built for maximum enjoyment.
+The Canary Islands belong to Spain but sit off the coast of Morocco: geographically Africa, climatically perfect year-round. The Hard Rock Tenerife has three pools with three personalities: the Lagoon on the seafront, home of the summer pool parties; Splash, for families, with a slide; and Eden, which is adults only. Siam Park, the island's famous water park, is a drive down the coast.
 
 This is not the quiet, contemplative pool experience of the other entries. It's the opposite: total commitment to fun. For families, or anyone who finds the reverent hush of a luxury infinity pool slightly exhausting, it's the best pool option in Spain.
 
@@ -2299,7 +2299,7 @@ The appeal is immediate. Natural stone reads as expensive and particular in a wa
 
 [Borgo Pignano in Tuscany](/pools/borgo-pignano-83) demonstrates this principle at its most poetic: their infinity pool is carved directly from an ancient limestone quarry, making the material not a design choice but an archaeological discovery. The pool and its surroundings are made of the same stone, because they literally are.
 
-In Portugal, [Albatroz Beach & Yacht Club](/pools/albatroz-beach-yacht-club-98) takes the logic further still: their pool isn't a constructed thing at all, but a natural formation in volcanic rock continuously filled by the Atlantic Ocean. The material is geology. The color is the sea.
+In Portugal, [Albatroz Beach & Yacht Club](/pools/albatroz-beach-yacht-club-98) takes the logic further still: two of its pools sit at sea level against a cliff of black lava rock, filled with seawater from the Atlantic just over the wall. The backdrop is geology. The color is the sea.
 
 ### Expanded Metal and Industrial Influences
 
@@ -2329,7 +2329,7 @@ The following Pool Atlas rankings exemplify these trends at their highest expres
 
 **[Amanruya](/pools/amanruya-53) (#53)**: On Bodrum's Göltürkbükü coast, the pools use dark stone finishes against bone-white architecture to create contrast that makes both elements more dramatic.
 
-**[Albatroz Beach & Yacht Club](/pools/albatroz-beach-yacht-club-98) (#98)**: The volcanic rock pool in Madeira is perhaps the purest expression of the trend: material, geography, and water merged into something that couldn't exist anywhere else.
+**[Albatroz Beach & Yacht Club](/pools/albatroz-beach-yacht-club-98) (#98)**: White walls, black lava cliff, seawater straight from the Atlantic. The setting does the designing here, and it couldn't exist anywhere else.
 
 ## What Comes Next
 
