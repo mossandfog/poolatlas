@@ -8,12 +8,13 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { blogPosts, getBlogPost } from "@/lib/blog-data"
+import { blogPosts, getBlogPost, isPastTimely } from "@/lib/blog-data"
 import { ShareButtons } from "@/components/share-buttons"
 import { AdBanner } from "@/components/ad-unit"
 import { NewsletterInline } from "@/components/newsletter-inline"
 import { BookPoolsBox } from "@/components/book-pools-box"
 import { DealCard } from "@/components/deal-card"
+import { NewPoolCard } from "@/components/new-pool-card"
 import { PoolMonthCard } from "@/components/pool-month-card"
 import { BOOKING_REL } from "@/lib/affiliate"
 import { pools as allPools } from "@/lib/pool-data"
@@ -291,6 +292,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   <span>Updated {new Date(post.updatedAt).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric' })}</span>
                 ) : null}
               </div>
+              {post.timelyNote && isPastTimely(post) ? (
+                <p className="mt-6 rounded-lg border border-border bg-muted/50 px-4 py-3 text-sm text-muted-foreground">
+                  {post.timelyNote}
+                </p>
+              ) : null}
             </header>
 
             {/* Content */}
@@ -311,6 +317,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 const dealMatch = trimmed.match(/^\{\{deal:([a-z0-9-]+)\}\}$/)
                 if (dealMatch) {
                   return <DealCard key={index} id={dealMatch[1]} tag={post.slug} />
+                }
+                // New-pool card: {{newpool:id}}
+                const newPoolMatch = trimmed.match(/^\{\{newpool:([a-z0-9-]+)\}\}$/)
+                if (newPoolMatch) {
+                  return <NewPoolCard key={index} id={newPoolMatch[1]} tag={post.slug} />
                 }
                 // A pool in a month: {{pool:16:1}}
                 const poolMatch = trimmed.match(/^\{\{pool:(\d+):(\d+)\}\}$/)

@@ -24,6 +24,13 @@ export interface BlogPost {
   timelyUntil?: string
   /** Skip the automatic "Stay at the pools in this story" box (posts whose deal cards already book each hotel) */
   hideBookingBox?: boolean
+  /** Shown on the post, and the post drops behind current ones on /blog, once `timelyUntil` has passed */
+  timelyNote?: string
+  /**
+   * Not on the live site yet: hidden from poolatlas.io (lists, sitemap, feed and its own page)
+   * but shown on Vercel preview builds, so a post can be reviewed before it's ready.
+   */
+  draft?: boolean
   author: {
     name: string
     role: string
@@ -41,7 +48,124 @@ export const categories = [
   "Pool Care"
 ] as const
 
-export const blogPosts: BlogPost[] = [
+const allBlogPosts: BlogPost[] = [
+  {
+    slug: "best-new-hotel-pools-2026",
+    title: "The Best New Hotel Pools of 2026",
+    seoTitle: "The Best New Hotel Pools of 2026: 10 Openings Worth the Trip",
+    seoDescription: "The ten best new hotel pools of 2026, from a floating pool on Lake Como to a cliff-edge sky pool in the Alps and private pools at every casita in Baja.",
+    keywords: [
+      "best new hotel pools 2026",
+      "new hotels 2026",
+      "best new hotels 2026",
+      "new hotel openings 2026",
+      "Lake Como EDITION pool",
+      "Amanvari",
+      "Four Seasons Mykonos",
+      "Airelles Venice pool",
+      "hotels with infinity pools",
+    ],
+    excerpt: "A floating pool on Lake Como, a sky pool that hangs over an Alpine valley, a private pool at every casita in Baja. These are the ten new hotel pools from 2026 we'd plan a trip around.",
+    category: "Guide",
+    readTime: "6 min read",
+    image: "/images/pools/pool-lake-como-edition.jpg",
+    publishedAt: "2026-12-20",
+    featured: false,
+    hideBookingBox: true,
+    faq: [
+      {
+        q: "What is the best new hotel pool of 2026?",
+        a: "Our pick is the floating pool at The Lake Como EDITION, which sits on the lake itself. It closes for winter and reopens in March 2027.",
+      },
+      {
+        q: "Which of these new hotel pools are open in winter?",
+        a: "Amanvari in Baja, The Pinnacle Kigali, Six Senses London and the indoor pool at Airelles Palladio Venice are all good winter swims. The Greek hotels and Lake Como run on a summer season.",
+      },
+      {
+        q: "Are any of these new pools adults only?",
+        a: "The new Sky Spa pool at Hotel Lürzerhof in Austria is for adults only.",
+      },
+    ],
+    author: {
+      name: "Pool Atlas Editorial",
+      role: "Pool Atlas",
+    },
+    content: `
+# The Best New Hotel Pools of 2026
+
+Every year a handful of new hotels open with a pool good enough to plan a whole trip around. 2026 was a strong year for it. We went through the year's openings and kept the ten we'd book first.
+
+A few were a surprise to us. A pool that floats on a lake. A sky pool hanging off the side of a hotel in the Austrian Alps. A nine-room hotel in Kigali with a pool that looks across the whole city. Here they are, in the order we'd go.
+
+## 1. The Lake Como EDITION
+
+Villa d'Este made Lake Como famous for swimming on the lake, and now it has company. The EDITION's pool floats on the water at Cadenabbia, so you swim with the mountains on every side, Bellagio across the lake and the ferries passing by. It's the one we keep coming back to! [Ranked #43 on Pool Atlas](/pools/the-lake-como-edition-141).
+
+{{newpool:lake-como-edition}}
+
+## 2. Amanvari
+
+Aman's new hotel sits on Baja's quiet East Cape, far from the Cabo crowds. There's a main pool, an infinity pool looking out over the Sea of Cortez, and a heated private pool at each of the 18 casitas. It's also one of the few new pools on this list that's at its best right now, in winter. [Ranked #47 on Pool Atlas](/pools/amanvari-142).
+
+{{newpool:amanvari}}
+
+## 3. Hotel Lürzerhof
+
+The Lürzerhof isn't new, but its Sky Spa pool is. The heated 20 m infinity pool juts out from the building over the valley, and swimming out to the edge on a winter day is the kind of thing you remember for a long time. The Sky Spa is adults only.
+
+{{newpool:lurzerhof-sky-spa}}
+
+## 4. The Pinnacle Kigali
+
+A hilltop hotel with only nine rooms and a saltwater infinity pool that looks across Rwanda's capital. It made several of the year's best-new-hotel lists, and the pool is a big part of why. Kigali works as the start or end of a gorilla trip.
+
+{{newpool:pinnacle-kigali}}
+
+## 5. Eréma
+
+Milos is the quieter Cycladic island, and Eréma fits it. There's an infinity pool by the bar facing the sea, and every one of the 41 suites has a private pool of its own.
+
+{{newpool:erema-milos}}
+
+## 6. Four Seasons Mykonos
+
+Four Seasons finally reached Mykonos this summer, on Kalo Livadi beach on the island's quieter south coast. Two infinity pools step down toward the sea.
+
+{{newpool:four-seasons-mykonos}}
+
+## 7. Airelles Palladio Venice
+
+A garden pool is almost unheard of in Venice, which is what makes this one special. The hotel on Giudecca has a heated 25 m pool outdoors and a second pool indoors, so it works in any season.
+
+{{newpool:airelles-palladio}}
+
+## 8. Fouquet's Mykonos
+
+The Paris brasserie name now has a hotel on Mykonos, above Paraga Beach. Along with the infinity pools there's an indoor pool carved into the rock, which feels like swimming in a cave.
+
+{{newpool:fouquets-mykonos}}
+
+## 9. Six Senses London
+
+London finally has a hotel pool worth the trip. The spa at the new Six Senses in the old Whiteley department store has a 20 m magnesium pool, and it's open every day of the year.
+
+{{newpool:six-senses-london}}
+
+## 10. Conrad Athens The Ilisian
+
+Athens hotels tend to save the pool for the roof. The Ilisian's pool, called The Oasis, is set in a garden instead, which makes it a calm place to cool off after a hot day of ruins.
+
+{{newpool:conrad-athens}}
+
+## Book ahead for summer
+
+Half of this list runs on a summer season, and the best rooms at a hotel everyone has just read about go early. If one of the Greek or Italian pools is the one for you, now is the time to look at June and September, when the water is warm and the islands are calmer.
+
+---
+
+*Want the pools that have already earned their place? See the full rankings on the [Pool Atlas homepage](/#rankings).*
+    `
+  },
   {
     slug: "where-to-swim-2027-month-by-month",
     title: "Where to Swim in 2027: A Hotel Pool for Every Month",
@@ -150,6 +274,7 @@ Still can't choose? [Tell us who's coming and what you want to look at](/find), 
   },
   {
     slug: "black-friday-hotel-deals-2026",
+    timelyNote: "Most of these Black Friday sales have ended, and each card says which. The pools haven't gone anywhere: every hotel below still links to current rates.",
     title: "Black Friday Hotel Deals 2026: The Best Sales at Resorts With Amazing Pools",
     seoTitle: "Black Friday Hotel Deals 2026: Best Resort Sales With Amazing Pools",
     seoDescription: "The best Black Friday and Cyber Monday 2026 hotel deals at resorts with great pools, from One&Only Palmilla to Grand Wailea. Every sale checked and dated.",
@@ -276,6 +401,7 @@ We'll keep this page updated through Travel Tuesday as sales open and close. For
   },
   {
     slug: "art-basel-miami-beach-2026-hotel-pools",
+    timelyNote: "Art Basel Miami Beach 2026 has closed. These pools are just as good for the rest of Miami's swimming season, which runs through April.",
     title: "Art Basel Miami Beach 2026: Where to Swim Between the Booths",
     excerpt: "Art Basel Miami Beach runs December 4 to 6, 2026. After a day on the convention center carpet, these are the three hotel pools we would book that week, all a short walk or ride from the fair.",
     category: "City",
@@ -2865,6 +2991,7 @@ If you want one great pool and a city around it, go to Halekulani. If you want w
   },
   {
     slug: "thanksgiving-pool-trips-2026",
+    timelyNote: "Thanksgiving 2026 has passed. All three escapes work just as well for a long winter weekend.",
     title: "A Thanksgiving Pool Trip: Three Warm Escapes You Can Still Book",
     excerpt: "Thanksgiving falls on November 26 this year. If you'd rather spend the long weekend in warm water than in a traffic jam, here are three short-haul pool trips that still work, and how to time the flights.",
     category: "Guide",
@@ -2942,6 +3069,7 @@ More places to swim this winter: our guides to [Hawaii](/destinations/hawaii), [
   },
   {
     slug: "christmas-new-years-at-the-pool",
+    timelyNote: "The 2026 holidays are over. Keep this one for next year: the earlier you book these two weeks, the better the room.",
     title: "Christmas and New Year's at the Pool: How to Book the Hardest Two Weeks of the Year",
     excerpt: "The stretch from Christmas to New Year's is the most requested fortnight at almost every great resort. Here's how to get in: minimum stays, gala dinners, the split-stay trick, and where to go for summer in December.",
     category: "Guide",
@@ -3013,6 +3141,7 @@ More places to swim this winter: our guides to [Hawaii](/destinations/hawaii), [
   },
   {
     slug: "winter-break-family-pools",
+    timelyNote: "Winter break 2026 is over. Spring break books up next, and most of these pools work for it too.",
     title: "Winter Break Pools Your Kids Will Never Want to Leave",
     excerpt: "Eagle rays in a lava-rock aquarium, a 2,000-foot water canyon, a pool the size of seven Olympic pools. Five family pools worth the flight over the school holidays.",
     category: "Family",
@@ -3171,8 +3300,34 @@ Every booking link below is set for two travelers, so the prices you see are the
   }
 ]
 
+/** Drafts show everywhere except the production site */
+const showDrafts = process.env.VERCEL_ENV !== "production"
+
+export const blogPosts: BlogPost[] = showDrafts ? allBlogPosts : allBlogPosts.filter((post) => !post.draft)
+
 export function getBlogPost(slug: string): BlogPost | undefined {
   return blogPosts.find(post => post.slug === slug)
+}
+
+/** Today's date in Pacific time, as YYYY-MM-DD */
+export function pacificToday(date: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(date)
+}
+
+/** True once a dated post's moment has passed */
+export function isPastTimely(post: BlogPost, today: string = pacificToday()): boolean {
+  return Boolean(post.timelyUntil && today > post.timelyUntil)
+}
+
+/**
+ * Posts in the order readers should meet them: newest first, but a post whose sale, event or
+ * holiday has passed drops behind the current ones, so a finished Black Friday post never leads.
+ */
+export function postsForReaders(today: string = pacificToday()): BlogPost[] {
+  const byDate = [...blogPosts].sort(
+    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+  )
+  return [...byDate.filter((p) => !isPastTimely(p, today)), ...byDate.filter((p) => isPastTimely(p, today))]
 }
 
 export function getFeaturedPost(): BlogPost | undefined {

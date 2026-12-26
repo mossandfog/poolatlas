@@ -8,13 +8,14 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { blogPosts, categories, type BlogPost } from "@/lib/blog-data"
 
-export function BlogFilters() {
+export function BlogFilters({ order }: { order?: string[] }) {
   const [activeCategory, setActiveCategory] = useState<string>("All")
 
-  // Sort posts by date, newest first
-  const sortedPosts = [...blogPosts].sort((a, b) => 
-    new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-  )
+  // The server passes the reading order (newest first, finished sales and events behind);
+  // fall back to plain date order if it doesn't
+  const sortedPosts: BlogPost[] = order
+    ? order.map((slug) => blogPosts.find((p) => p.slug === slug)).filter((p): p is BlogPost => Boolean(p))
+    : [...blogPosts].sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
 
   // Filter posts by category
   const filteredPosts = activeCategory === "All" 

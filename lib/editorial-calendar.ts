@@ -248,4 +248,4 @@ export function getSeasonNote(date: Date = new Date()): { label: string; href: s
 }
 
 /** When the rankings were last reviewed. Update this on each editorial pass. */
-export const RANKINGS_REVIEWED = "November 2026"
+export const RANKINGS_REVIEWED = "December 2026"
