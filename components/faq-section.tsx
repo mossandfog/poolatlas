@@ -1,32 +1,32 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown, HelpCircle } from "lucide-react"
+import { ChevronDown } from "lucide-react"
 
 const faqs = [
   {
-    question: "How are pools ranked on Pool Atlas?",
-    answer: "Pool Atlas is an editors' ranking. We judge each pool on its setting, its design, the swim itself and the service around it, and we weigh what guests and the travel press have said about it over time. Every listing is checked against the hotel's own information and outlets like Condé Nast Traveler, Travel + Leisure and Forbes Travel Guide. Nobody can pay to be ranked."
+    question: "Have you swum in all of them?",
+    answer: "No, and we'd be suspicious of anyone who says they have. We're working on it. Until then, every listing is checked against the hotel's own information, the travel press and what guests say after they've dried off."
   },
   {
-    question: "How often are the rankings updated?",
-    answer: "We review the rankings every season, add pools as they open or earn their place, and recheck closures and reopening dates through the year. Each pool page shows the months it's at its best."
+    question: "Can a hotel pay to be ranked?",
+    answer: "No. Hotels can advertise with us, and anything paid is labeled, but the order isn't for sale."
   },
   {
-    question: "Can I submit a pool to be considered for ranking?",
-    answer: "Yes! We welcome submissions from hotels, resorts, and travelers. Click the 'Submit a Pool' button in the navigation to nominate a pool. Our editorial team reviews all submissions against our ranking criteria."
+    question: "How often do the rankings change?",
+    answer: "We review them every season, add pools as they open or earn their place, and recheck closures and reopening dates through the year. Each pool page shows the months it's at its best."
   },
   {
-    question: "Are the pools actually accessible to the public?",
-    answer: "Most pools in our rankings are located at hotels and resorts, meaning they're typically available to hotel guests. Some properties offer day passes or pool access for non-guests. We recommend contacting the hotel directly for access policies."
+    question: "Can I swim there without staying the night?",
+    answer: "Sometimes. Most of these pools are for hotel guests, though some hotels sell day passes or open the pool to diners. Ask the hotel before you pack the goggles."
   },
   {
-    question: "How do you determine if a pool is kid-friendly?",
-    answer: "A pool is marked as kid-friendly if the hotel welcomes families, has appropriate safety features, and doesn't have adults-only policies."
+    question: "How do you decide if a pool is good for kids?",
+    answer: "We go by what the hotel says about its age rules and family pools. Where we aren't sure, the page tells you to ask rather than letting you find out on arrival, with a six-year-old in armbands."
   },
   {
-    question: "What makes a pool rank highly?",
-    answer: "We look at the design of the pool itself, its setting and view, how it feels to actually swim there, the service around it, and how guests and the travel press have rated it over time. A great pool needs more than a good photo."
+    question: "Can I submit a pool?",
+    answer: "Please do! Hotels, travelers and strong-willed regulars are all welcome. Use Submit a pool at the bottom of any page and we'll judge it like the rest."
   }
 ]
 
@@ -34,20 +34,9 @@ export function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="py-16 px-4 sm:px-6 lg:px-8 bg-secondary/30">
-      <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-primary/20 rounded-full mb-3">
-            <HelpCircle className="w-4 h-4 text-primary" />
-            <span className="text-sm font-semibold text-primary">FAQ</span>
-          </div>
-          <h2 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-bold text-foreground mb-3">
-            Frequently Asked Questions
-          </h2>
-          <p className="text-muted-foreground">
-            Everything you need to know about Pool Atlas
-          </p>
-        </div>
+    <section id="faq" className="px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="mb-8 font-[family-name:var(--font-display)] text-4xl font-medium leading-none tracking-[-0.04em] text-foreground sm:text-6xl">Fair questions</h2>
 
         <div className="space-y-3">
           {faqs.map((faq, index) => (

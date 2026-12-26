@@ -40,17 +40,17 @@ export function Newsletter() {
       <div className="rounded-3xl bg-[oklch(0.24_0.045_230)] text-white px-6 py-12 sm:px-10 md:px-14 md:py-16 grid gap-8 lg:grid-cols-2 lg:items-end">
         <div>
           <h2 className="font-[family-name:var(--font-display)] text-3xl md:text-4xl font-semibold tracking-[-0.025em] text-balance">
-            The Pool of the Month, in your inbox.
+            One email a month, entirely about pools.
           </h2>
           <p className="mt-3 text-white/75 leading-relaxed max-w-[46ch]">
-            One email a month: the new pick, the pools we&apos;ve added, and the best of The Deep End.
+            The Pool of the Month, the ones we&apos;ve added, and the best of The Deep End. You could get worse email. You probably did today.
           </p>
         </div>
 
         {submitted ? (
           <p className="flex items-center gap-2 text-lg font-medium" role="status">
             <Check className="w-5 h-5 text-[oklch(0.8_0.14_195)]" />
-            You&apos;re subscribed. See you next month!
+            You&apos;re in! See you next month. No running.
           </p>
         ) : (
           <div>

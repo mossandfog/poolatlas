@@ -20,7 +20,7 @@ export function PlayBand() {
           <span className="absolute inset-x-6 bottom-6 flex flex-wrap items-end justify-between gap-4 text-white sm:inset-x-8 sm:bottom-8">
             <span>
               <span className="block font-[family-name:var(--font-display)] text-4xl font-semibold leading-none tracking-[-0.03em] sm:text-5xl">Where&apos;s this pool?</span>
-              <span className="mt-3 block max-w-sm text-white/85">Five new photos a day. Drop a pin, see how close you got.</span>
+              <span className="mt-3 block max-w-sm text-white/85">Five new photos a day. Drop a pin, then find out how wrong you were.</span>
             </span>
             <span className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[oklch(0.24_0.045_230)] transition-transform group-hover:translate-x-1">Take a guess <ArrowRight className="h-4 w-4" /></span>
           </span>

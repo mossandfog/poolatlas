@@ -51,10 +51,7 @@ export default function BlogPage() {
               The Deep End
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-4">
-              A great pool can make a whole trip. We write about the ones worth planning around: how they were built, when to go, and where to stay.
-            </p>
-            <p className="text-base text-muted-foreground max-w-xl mx-auto">
-              No fluff. No filler. Just deep dives into destinations worth your next vacation.
+              A great pool can make a whole trip. We write about the ones worth planning around: how they were built, when to go, where to stay, and the occasional strong opinion.
             </p>
           </div>
 
@@ -64,10 +61,10 @@ export default function BlogPage() {
           {/* Newsletter CTA */}
           <div className="mt-16 text-center p-8 sm:p-12 bg-primary/5 rounded-3xl border border-primary/20">
             <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-foreground mb-3">
-              Never Miss a Post
+              Stories for a dry spell
             </h2>
             <p className="text-muted-foreground mb-6 max-w-md mx-auto">
-              Get the latest pool guides and destination features delivered to your inbox.
+              New guides and pool stories by email, about once a month.
             </p>
             {submitted ? (
               <div className="flex items-center justify-center gap-2 text-primary">

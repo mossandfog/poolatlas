@@ -41,7 +41,7 @@ export default function ExplorePage() {
                 The atlas
               </h1>
               <p className="mt-4 text-lg text-muted-foreground max-w-xl leading-relaxed">
-                All {siteStats.poolCount} pools in {siteStats.countryCount} countries. Press play and watch the swimming season move around the world!
+                All {siteStats.poolCount} pools in {siteStats.countryCount} countries. Press play and watch the swimming season move around the world. It&apos;s oddly soothing!
               </p>
             </div>
             <nav aria-label="On this page" className="flex flex-wrap gap-2">

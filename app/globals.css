@@ -378,3 +378,9 @@ html[data-season="summer"]:not(.dark) {
 .pa-depth-note { border-radius: 99rem; background: #fbfaf5; color: oklch(0.3 0.09 245); padding: .6rem 1rem; font-size: .875rem; font-weight: 600; animation: pa-headline-in .4s ease both; }
 @media (min-width: 640px) { .pa-depth { right: 1.5rem; bottom: 1.5rem; } }
 @media (prefers-reduced-motion: reduce) { .pa-depth, .pa-depth-tile { transition: none; } .pa-depth-note { animation: none; } }
+
+/* Poolside signs (components/pool-sign.tsx): the same enamel as the depth marker, in both themes */
+.pa-sign { position: relative; border-radius: .5rem; background: #fbfaf5; color: oklch(0.3 0.09 245); padding: 1.6rem 1.75rem 1.5rem; box-shadow: inset 0 0 0 6px #fbfaf5, inset 0 0 0 8.5px currentColor, 0 1px 3px rgb(0 20 40 / .18); }
+.pa-sign-title { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.4rem); line-height: 1; letter-spacing: -.035em; text-wrap: balance; }
+.pa-sign-line { margin-top: .7rem; font-size: 1rem; line-height: 1.45; font-weight: 500; text-wrap: pretty; }
+.pa-sign a { text-decoration: underline; text-underline-offset: 3px; }
