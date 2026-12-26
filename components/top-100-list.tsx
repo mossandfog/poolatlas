@@ -7,6 +7,7 @@ import { Star, Baby, Award, ChevronDown, ChevronUp, ExternalLink, CalendarCheck,
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { pools, countries, continents, features as allFeatures, type Pool } from "@/lib/pool-data"
+import { PoolSign } from "@/components/pool-sign"
 import { DiamondButton } from "@/components/diamond-button"
 import { RANKINGS_REVIEWED } from "@/lib/editorial-calendar"
 import { EditedBy } from "@/components/edited-by"
@@ -59,6 +60,7 @@ export function Top100List() {
 
   const displayedPools = filteredPools.slice(0, shown)
   const left = filteredPools.length - displayedPools.length
+  const filtersOff = filteredPools.length === pools.length
 
   return (
     <section id="rankings" className="scroll-mt-20 py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-secondary/40">
@@ -71,7 +73,7 @@ export function Top100List() {
               The rankings
             </h2>
             <p className="mt-2 text-muted-foreground max-w-xl">
-              Every pool, ranked against the travel press and guest reviews. Reviewed {RANKINGS_REVIEWED}. <EditedBy />.
+              Every pool, in order, with no hard feelings. We judge the setting, the design and the swim, then check the travel press and guest reviews. Reviewed {RANKINGS_REVIEWED}. <EditedBy />.
             </p>
           </div>
           <div className="flex items-center gap-6 max-sm:w-full max-sm:justify-between">
@@ -329,7 +331,12 @@ export function Top100List() {
         <p className="mt-4 text-xs text-muted-foreground">Booking links open with dates in each pool's best season. We may earn a commission when you book, at no cost to you.</p>
 
         {left > 0 ? (
-          <div className="mt-8 flex flex-col items-center gap-3">
+          <div className="mt-10 flex flex-col items-center gap-6">
+            {filtersOff ? (
+              <PoolSign title={shown <= 40 ? "No running." : "Still scrolling?"} className="w-full max-w-sm text-center">
+                {shown <= 40 ? `${left} more to go, and they aren't going anywhere.` : "We're flattered. Remember to drink some water."}
+              </PoolSign>
+            ) : null}
             <Button variant="outline" size="lg" className="rounded-full gap-2 px-8" onClick={() => setShown(shown + (view === "photos" ? 20 : 40))}>
               <ChevronDown className="w-4 h-4" />
               Keep going, {left} more
@@ -337,9 +344,16 @@ export function Top100List() {
           </div>
         ) : null}
 
+        {left <= 0 && filtersOff ? (
+          <PoolSign title="That's the bottom." className="mx-auto mt-10 max-w-sm text-center">
+            No. {filteredPools.length} is still one of the best pools on Earth. Tough crowd up top.
+          </PoolSign>
+        ) : null}
+
         {filteredPools.length === 0 && (
           <div className="text-center py-12">
-            <p className="text-muted-foreground">No pools match your current filters.</p>
+            <p className="font-[family-name:var(--font-display)] text-2xl font-semibold text-foreground">Nobody has built that one yet.</p>
+            <p className="mt-2 text-muted-foreground">No pool matches all of those filters. Loosen one and try again.</p>
             <Button 
               variant="outline" 
               className="mt-4 rounded-full"

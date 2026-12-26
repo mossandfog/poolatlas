@@ -10,6 +10,7 @@ import { bestTimeLabel, isInSeason, isClosed, closureFor, reopeningStay, monthNa
 import { pools } from "@/lib/pool-data"
 import { similarPools } from "@/lib/pool-tags"
 import { destinations } from "@/lib/destinations"
+import { PoolSign } from "@/components/pool-sign"
 import { EditedBy } from "@/components/edited-by"
 import { getStaysMapSrc, BOOKING_REL } from "@/lib/affiliate"
 import { bookingFor } from "@/lib/booking"
@@ -328,6 +329,9 @@ export default async function PoolPage({ params }: Props) {
                 </Link>
               ) : null)}
             </nav>
+            <PoolSign title={pool.rank === 1 ? "Overrated?" : pool.rank <= 25 ? "Too high?" : "Robbed?"} className="mx-auto mt-10 max-w-md text-center">
+              No. {pool.rank} is our opinion, and we&apos;re open to arguments. <a href={`mailto:hello@poolatlas.io?subject=${encodeURIComponent(`About No. ${pool.rank}, ${pool.hotel}`)}`}>Make your case</a>.
+            </PoolSign>
           </div>
         </div>
 

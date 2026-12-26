@@ -35,7 +35,7 @@ export default function ForHotelsPage() {
             Is your pool on the list?
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
-            Pool Atlas ranks the world's finest hotel pools based on editorial reviews, guest ratings, and design excellence. If your property is featured, claim your badge and share the recognition.
+            We rank the world's best hotel pools on setting, design and the swim itself. If yours made the list, claim your badge and hang it where guests can see it. Modesty is overrated.
           </p>
           <div className="flex flex-wrap gap-3 justify-center">
             <a href="#find-hotel">

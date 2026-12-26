@@ -93,12 +93,12 @@ export function DreamListDrawer({ isOpen, onClose }: DreamListDrawerProps) {
               <div className="w-16 h-16 rounded-full bg-secondary flex items-center justify-center mb-4">
                 <Heart className="w-8 h-8 text-muted-foreground" />
               </div>
-              <h3 className="font-semibold text-foreground mb-2">Your dream list is empty</h3>
+              <h3 className="font-semibold text-foreground mb-2">No pools yet</h3>
               <p className="text-sm text-muted-foreground mb-4">
-                Click the heart icon on any pool to add it to your dream list and start planning your perfect pool trip.
+                Your bathtub is currently winning. Tap the heart on any pool to give it some competition.
               </p>
               <Button variant="outline" onClick={onClose} className="rounded-full">
-                Explore Pools
+                Find it a rival
               </Button>
             </div>
           ) : (

@@ -43,15 +43,15 @@ export function NewsletterInline({ compact = false }: { compact?: boolean } = {}
         </div>
         <div className="flex-1 min-w-0">
           <p className="font-semibold text-foreground mb-1">
-            Get the best pools in your inbox
+            Pools, by email
           </p>
           <p className="text-sm text-muted-foreground mb-4">
-            Monthly discoveries, new rankings, and destination guides. No noise.
+            One email a month about very good swimming pools. You could get worse.
           </p>
           {submitted ? (
             <div className="flex items-center gap-2 text-primary text-sm font-medium">
               <Check className="w-4 h-4" />
-              You're in. Watch your inbox.
+              You're in! See you next month.
             </div>
           ) : (
             <>

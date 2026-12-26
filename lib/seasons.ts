@@ -148,7 +148,6 @@ export const seasons: Record<number, PoolSeason> = {
   82: { best: MALDIVES },
   83: { best: MED_SUMMER },
   84: { best: MED_SUMMER },
-  85: { best: MED_SUMMER },
   86: { best: [...r(3, 5), ...r(9, 11)] }, // Atacama: warm days, fewer winds
   87: { best: SAFARI_SOUTH },
   88: { best: MED_SUMMER }, // South Tyrol
